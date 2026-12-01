@@ -276,40 +276,78 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 ---
 
-## 7b. Sicherungspunkt vor der Übergabe an den AI Studio App Builder
+## 7b. Sicherungspunkte rund um die Übergabe an den AI Studio App Builder
 
-Bevor das Repo mit einem App Builder verbunden wurde (Stand 2026-10-13), ist der Zustand von
-`main` **zweifach** gesichert worden — als Branch und als annotierter Tag, beide auf GitHub:
+Der Zustand von `main` ist **zweimal** gesichert — jeweils als Branch **und** als annotierter Tag,
+beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
 
+| Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
+|---|---|---|---|
+| `backup/pre-ai-studio-2026-10-13` (Branch) und `pre-ai-studio-2026-10-13` (Tag) | `8476696` | 2026-10-13 22:40 UTC | der Stand **unmittelbar vor** der ersten Verbindung mit dem App Builder |
+| `backup/pre-ai-studio-2026-12-01` (Branch) + `snapshot/pre-ai-studio-2026-12-01` (Tag) | `main` bei Einrichtung der Verbindung | 2026-12-01 | der **aktuelle** Stand von `main`, gesichert als exakte Kopie |
+
+⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
+`git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
+weil git den Namen beiden auflöst (Warnung `refname ... is ambiguous`). Deshalb heißt der neuere Tag
+`snapshot/…`, der Branch `backup/…`. Prüfen nach jeder Anlage:
+
+```bash
+git for-each-ref --format='%(refname)' refs/heads refs/tags   # keine zwei Einträge mit gleichem Restnamen
 ```
-backup/pre-ai-studio-2026-10-13   → 8476696   (Branch)
-pre-ai-studio-2026-10-13          → 8476696   (annotierter Tag, Nachricht beschreibt den Stand)
-main                              → 8476696
+
+⚠ **Der Commit des zweiten Punktes steht hier bewusst nicht als Zahl.** Er wird beim Verschieben von
+`main` mitgezogen (`git branch -f backup/... main` + `git tag -f -a snapshot/... main`, beides neu gepusht), sonst ist die Doku lügender
+als die Referenz. Nach jeder Aktualisierung nachprüfen:
+
+```bash
+git rev-parse main backup/pre-ai-studio-2026-12-01              # muss zweimal dasselbe liefern
+git rev-parse snapshot/pre-ai-studio-2026-12-01^{commit}        # Ziel des Tags (Tag-Objekt != Commit)
 ```
 
-Tree-Identität geprüft: `main^{tree}` = `backup/…^{tree}` = `f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f`.
+Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
+(`6f65dea`, HANDOFF §7b): `git diff --stat` ergibt `grapple/doc/HANDOFF.md | 37 +`, **keine Zeile
+Code**. Wer also den Spiel-Inhalt zurückwill, kann jeden der beiden nehmen; wer die Doku vollständig
+haben will, nimmt den neueren.
 
-**Wiederherstellen:**
+Beim Anlegen geprüft: `main^{tree}` = `backup/pre-ai-studio-2026-10-13^{tree}` =
+`f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f` — die ältere Sicherung enthält also byte-genau dieselben
+Dateien wie das `main` jenes Tages. Für den neueren Punkt gilt das erst **nach** dem letzten
+Mitziehen; nachprüfen statt glauben:
+
+```bash
+git rev-parse main^{tree} backup/pre-ai-studio-2026-12-01^{tree}   # beide Zeilen müssen gleich sein
+```
+
+**Wiederherstellen** (der jeweils neuere ist der sinnvolle):
 
 ```bash
 git fetch origin --tags
-git checkout -b restore main                      # oder direkt auf den Tag
-git reset --hard pre-ai-studio-2026-10-13         # Stand vor der Übergabe
-# Vergleich, was sich seitdem geändert hat:
-git diff --stat pre-ai-studio-2026-10-13 main
-git log --oneline pre-ai-studio-2026-10-13..main
+git checkout -B restore backup/pre-ai-studio-2026-12-01   # exakte Kopie des gesicherten main
+git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
+# Vergleich, was der App Builder seitdem geändert hat:
+git diff --stat backup/pre-ai-studio-2026-12-01 main
+git log --oneline  backup/pre-ai-studio-2026-12-01..main
 ```
 
-Der Tag trägt die ausführliche Beschreibung (Suite-Zahlen, offene Defekte, die vier Doku-Dateien)
-in seiner Nachricht: `git tag -l -n30 pre-ai-studio-2026-10-13`.
+Beide Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
+`git tag -l -n30 snapshot/pre-ai-studio-2026-12-01` bzw. `git tag -l -n30 pre-ai-studio-2026-10-13`.
 
-**Zwei veraltete Remote-Branches stehen noch herum** und sind Kandidaten zum Aufräumen — beide
-sind harmlos, aber sie verwirren beim Überblick:
+⚠ **Der Sicherungspunkt schützt nur GitHub-seitig.** Der lokale Arbeitsbaum hat seinen `.git`-Ordner
+in diesem Projekt schon dreimal verloren (`02_rope.js`-Geschichte, 2026-10). Ein Branch und ein Tag auf
+GitHub überleben das, eine lokale Kopie nicht. Nach jeder Session also prüfen, dass der Stand **gepusht**
+ist — `git status -sb` muss `main...origin/main` ohne `ahead` zeigen.
 
-| Branch | Stand | Status |
-|---|---|---|
-| `feature/pivot-solver` | `72797f2` | **veraltet** — war mit `main` gleichgezogen und ist dann auf GitHub stehen geblieben, während `main` weiterlief (`8476696`). Inhaltlich vollständig in `main` enthalten |
-| `fix/anchor-follow-and-raycast` | `c77b2f9` | seit `c3db832` vollständig in `main` gemergt |
+**Drei Remote-Branches stehen neben `main`. Zwei sind alt, einer ist Arbeit:**
+
+| Branch | Stand | Datum | Status |
+|---|---|---|---|
+| `feature/pivot-solver` | `72797f2` | 2026-10-13 | **veraltet** — war mit `main` gleichgezogen und ist dann stehen geblieben, während `main` weiterlief. `ahead=0`: inhaltlich vollständig in `main` |
+| `fix/anchor-follow-and-raycast` | `c77b2f9` | 2026-10-13 | seit `c3db832` vollständig in `main` gemergt (`ahead=0`) |
+| `wip/pivot-v13-gates` | `62f9824` | 2026-11-05 | **echter Vorsprung: 1 Commit, nicht in `main`** (`git cherry` zeigt `+`). Pivot-Solver v1.3: Substep-Sweep über alle 12 Kanten, **ohne** die Pflaster (legacy-Insert, Bogus-Drop, cornerSlide, Sackgassen-Rebuild, Drift-Resync aus). Messung im Commit-Text: Ruck/Umweg 6–30× besser, Blockieren schlechter (14,6–36,0 % gegen legacy 3,6–22,4 %), weil 187 von 210 Fällen hand-nahe Durchdringungen sind, die einen Ein-**und** Austrittskontakt brauchen. Nächster Schritt dort: Paar-Insert im selben Sweep |
+
+Der dritte Branch ist die einzige Stelle, an der noch Code liegt, den `main` nicht hat. Wer an
+P1/P2 (Winding, `_lenOff`) weiterarbeitet, sollte zuerst gegen `62f9824` prüfen, ob das Rad dort
+schon steht — `grapple/tools/probe_pivot.js` existiert **nur** auf diesem Branch.
 
 ---
 
