@@ -278,13 +278,15 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 ## 7b. Sicherungspunkte rund um die Übergabe an den AI Studio App Builder
 
-Der Zustand von `main` ist **zweimal** gesichert — jeweils als Branch **und** als annotierter Tag,
+Der Zustand von `main` ist **dreimal** gesichert — jeweils als Branch **und** als annotierter Tag,
 beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
+Der jüngste Punkt ist `backup/pre-ai-studio-2026-12-02` (`cb845c5`).
 
 | Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
 |---|---|---|---|
 | `backup/pre-ai-studio-2026-10-13` (Branch) und `pre-ai-studio-2026-10-13` (Tag) | `8476696` | 2026-10-13 22:40 UTC | der Stand **unmittelbar vor** der ersten Verbindung mit dem App Builder |
 | `backup/pre-ai-studio-2026-12-01` (Branch) + `snapshot/pre-ai-studio-2026-12-01` (Tag) | `2db5581` | 2026-12-01 | der Stand von `main` **bei Einrichtung** der Verbindung, gesichert als exakte Kopie |
+| `backup/pre-ai-studio-2026-12-02` (Branch) + `snapshot/pre-ai-studio-2026-12-02` (Tag) | `cb845c5` | 2026-12-02 | der Stand von `main` am 02.12.; **diesen nehmen** für einen Rückfall, die älteren bleiben liegen |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -296,7 +298,7 @@ git for-each-ref --format='%(refname)' refs/heads refs/tags   # keine zwei Eintr
 ```
 
 ⚠ **Sicherungspunkte sind fest. Niemals mit `main` verschieben.** Eine Urfassung dieses Abschnitts
-(und die Botschaft des neueren Tags) verlangte, Branch und Tag bei jeder `main`-Änderung mitzuziehen
+(und die Botschaft des Tags vom 01.12.) verlangte, Branch und Tag bei jeder `main`-Änderung mitzuziehen
 (`git branch -f … main`, `git tag -f -a … main`). **Das war falsch und ist hiermit widerrufen:**
 ein mitwandernder Backup-Punkt ist kein Rückweg mehr – spätestens der erste App-Builder-Commit hätte
 genau die Sicherung verschoben, auf die man hätte zurückfallen wollen. Feste Regel:
@@ -313,8 +315,8 @@ Nachprüfen (gegen die festgehaltenen Zahlen, nicht gegen das inzwischen weiterg
 ```bash
 # im frischen Klon heißen die Sicherungen origin/backup/…; eine lokale Branch dieses Namens
 # existiert nur dort, wo sie bei der Anlage angelegt wurde
-git rev-parse origin/backup/pre-ai-studio-2026-12-01            # muss 2db5581… liefern
-git rev-parse 'snapshot/pre-ai-studio-2026-12-01^{commit}'      # dasselbe; Tag-Objekt != Commit
+git rev-parse origin/backup/pre-ai-studio-2026-12-02            # muss cb845c5… liefern
+git rev-parse 'snapshot/pre-ai-studio-2026-12-02^{commit}'      # dasselbe; Tag-Objekt != Commit
 ```
 
 Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
@@ -322,7 +324,8 @@ Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner
 Code**. Wer also den Spiel-Inhalt zurückwill, kann jeden der beiden nehmen; wer die Doku vollständig
 haben will, nimmt den neueren.
 
-Nachgeprüft am **2026-12-02**, direkt gegen die gepuschten Remote-Refs:
+Nachgeprüft am **2026-12-02**, direkt gegen die gepuschten Remote-Refs — damals der zweite Punkt
+`2db5581` (der frühere Check galt `8476696`):
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -331,29 +334,37 @@ Nachgeprüft am **2026-12-02**, direkt gegen die gepuschten Remote-Refs:
 | älterer Punkt `origin/backup/pre-ai-studio-2026-10-13` | `8476696`, Baum `f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f` — wie bei Anlage protokolliert |
 | Namensauflösung | `for-each-ref` über Branches und Tags: kein doppelter Restname |
 
-Der neuere Sicherungs-Tag enthält in seiner Botschaft noch den Satz „Wird bei jeder neuerlichen
+Am selben Tag kam der dritte Punkt dazu: `backup/pre-ai-studio-2026-12-02` und
+`snapshot/pre-ai-studio-2026-12-02` zeigen beide auf `cb845c5ba7507388a9b204c9b89f0b59a4761b50`
+(= `origin/main` bei dieser Prüfung), Baum beiderseits
+`0a5962d603d793484cfa459c4268f6ea87cff335`, `git diff --stat` zwischen beiden: leer.
+Die beiden älteren Punkte sind unverändert.
+
+Der Sicherungs-Tag vom 01.12. enthält in seiner Botschaft noch den Satz „Wird bei jeder neuerlichen
 Sicherung mitgitgezogen“. Der Tag ist ein historisches Objekt und wird **nicht** umgeschrieben;
 maßgeblich ist die widerrufende Regel oben. Wer nur die Tag-Botschaft liest, liest damit eine
 überholte Anweisung.
 
 ```bash
-git rev-parse origin/backup/pre-ai-studio-2026-12-01^{tree}   # muss 6523787d… bleiben
+git rev-parse 'origin/backup/pre-ai-studio-2026-12-02^{tree}'   # muss 0a5962d6… bleiben
 ```
 
 **Wiederherstellen** (der jeweils neuere ist der sinnvolle):
 
 ```bash
 git fetch origin --tags
-git checkout -B restore origin/backup/pre-ai-studio-2026-12-01   # exakte Kopie des gesicherten main
+git checkout -B restore origin/backup/pre-ai-studio-2026-12-02   # exakte Kopie des gesicherten main
 # bewusst: überschreibt App-Builder-Arbeit auf main. Vorher deren Stand als neuen Branch pushen.
 git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
 # Vergleich, was der App Builder seitdem geändert hat:
-git diff --stat origin/backup/pre-ai-studio-2026-12-01 main
-git log --oneline  origin/backup/pre-ai-studio-2026-12-01..main
+git diff --stat origin/backup/pre-ai-studio-2026-12-02 main
+git log --oneline  origin/backup/pre-ai-studio-2026-12-02..main
 ```
 
-Beide Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
+Die beiden älteren Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
 `git tag -l -n30 snapshot/pre-ai-studio-2026-12-01` bzw. `git tag -l -n30 pre-ai-studio-2026-10-13`.
+Der jüngste Tag hält dagegen die Fest-Regel und die Vorgängerpunkte fest;
+seit `2db5581` ist nur Doku dazugekommen, kein Spielcode.
 
 ⚠ **Der Sicherungspunkt schützt nur GitHub-seitig.** Der lokale Arbeitsbaum hat seinen `.git`-Ordner
 in diesem Projekt schon mehrmals verloren (`02_rope.js`-Geschichte, 2026-10; erneut am 2026-12-02

@@ -955,18 +955,25 @@ Ausgangslage der Frage: „Haben wir noch die Branch mit der exakten Kopie der `
 den Zustand, an dem `main` mit dem AI Studio App Builder verbunden wird?“
 
 **Ja.** Beim Nachschlagen im Remote zeigte sich, dass die Sicherung bereits angelegt war – sie fehlte
-nur in der komprimierten Sitzungszusammenfassung. Zwei Punkte liegen auf GitHub:
+nur in der komprimierten Sitzungszusammenfassung. Zunächst lagen zwei Punkte auf GitHub; am
+selben Tag kam ein dritter auf dem weitergelaufenen `main` dazu:
 
 | Punkt | Commit | Art |
 |---|---|---|
 | `backup/pre-ai-studio-2026-10-13` + Tag `pre-ai-studio-2026-10-13` | `8476696` | unmittelbar vor der ersten Verbindung |
 | `backup/pre-ai-studio-2026-12-01` + Tag `snapshot/pre-ai-studio-2026-12-01` | `2db5581` | `main` bei Einrichtung der Verbindung |
+| `backup/pre-ai-studio-2026-12-02` + Tag `snapshot/pre-ai-studio-2026-12-02` | `cb845c5` | `main` am 02.12., nach den Doku-Nachträgen |
 
 Nachgeprüft wurde nicht per Name, sondern per Objekt: Alle drei neueren Referenzen (`origin/main`,
 `origin/backup/pre-ai-studio-2026-12-01`, Commit-Ziel des Snapshots) zeigen auf
 `2db5581697f7005eb9e1886323ff6f6e5eca9413`; die Baum-Hashes von `main` und Backup sind identisch
 (`6523787d5b7f25995262855fe3ccc852d7d2667b`), der Diff zwischen beiden ist leer. Keine Namens-
 Ambiguität zwischen Branch und Tag.
+
+Zusätzlich nachgeprüft: der dritte Punkt `cb845c5ba7507388a9b204c9b89f0b59a4761b50` — Branch
+`backup/pre-ai-studio-2026-12-02` und Tag `snapshot/pre-ai-studio-2026-12-02` zeigen beide darauf,
+Baum `0a5962d603d793484cfa459c4268f6ea87cff335` auf beiden Seiten, Diff zu diesem `main` leer.
+Der Abstand zu `2db5581` sind zwei reine Doku-Commits (`dd3408a`, `cb845c5`).
 
 **Zwei Befunde nebenbei:**
 
@@ -988,5 +995,5 @@ wenn `main` durch diesen Eintrag weiterläuft.
 
 ---
 
-*Stand: 2026-12-02. Letzte vor diesem Nachtrag gemessene `main`-Position: `2db5581`;
-Sicherungspunkte siehe `HANDOFF.md` §7b.*
+*Stand: 2026-12-02. Dritter Sicherungspunkt: `cb845c5`; die älteren Punkte `2db5581` und
+`8476696` unverändert. Details: `HANDOFF.md` §7b.*
