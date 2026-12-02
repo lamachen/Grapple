@@ -949,4 +949,44 @@ Ende dieser Session noch aus):
 
 ---
 
-*Stand: 2026-10-13, `feature/pivot-solver` = `077c1cf`, `main` = `728226f`.*
+## 16. Nachtrag 2026-12-02 — Backup-Frage beantwortet, Sicherungsregel korrigiert
+
+Ausgangslage der Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, als Backup für
+den Zustand, an dem `main` mit dem AI Studio App Builder verbunden wird?“
+
+**Ja.** Beim Nachschlagen im Remote zeigte sich, dass die Sicherung bereits angelegt war – sie fehlte
+nur in der komprimierten Sitzungszusammenfassung. Zwei Punkte liegen auf GitHub:
+
+| Punkt | Commit | Art |
+|---|---|---|
+| `backup/pre-ai-studio-2026-10-13` + Tag `pre-ai-studio-2026-10-13` | `8476696` | unmittelbar vor der ersten Verbindung |
+| `backup/pre-ai-studio-2026-12-01` + Tag `snapshot/pre-ai-studio-2026-12-01` | `2db5581` | `main` bei Einrichtung der Verbindung |
+
+Nachgeprüft wurde nicht per Name, sondern per Objekt: Alle drei neueren Referenzen (`origin/main`,
+`origin/backup/pre-ai-studio-2026-12-01`, Commit-Ziel des Snapshots) zeigen auf
+`2db5581697f7005eb9e1886323ff6f6e5eca9413`; die Baum-Hashes von `main` und Backup sind identisch
+(`6523787d5b7f25995262855fe3ccc852d7d2667b`), der Diff zwischen beiden ist leer. Keine Namens-
+Ambiguität zwischen Branch und Tag.
+
+**Zwei Befunde nebenbei:**
+
+1. Der lokale `.git`-Ordner war erneut verschwunden. Der Arbeitsbaum wurde gegen einen frischen Klon
+   verglichen; Abweichung nur in `HANDOFF.md` und `MELDUNGEN.md` (der lokale Baum war der ältere Stand
+   `8476696`). Git-Metadaten aus dem Klon zurückgelegt, die beiden Doku-Dateien auf `main` gebracht,
+   Working Tree wieder sauber. Für den Remote-Stand war das ohne Datenverlust möglich, weil alles
+   bereits gepusht war.
+2. §7b des HANDOFF verlangte ursprünglich, den neueren Backup-Branch und seinen Tag bei jeder
+   `main`-Änderung mitzuziehen; auch die Tag-Botschaft enthält diesen Satz. **Das widerspricht dem
+   Zweck eines Backups:** der erste App-Builder-Commit hätte die Sicherung mitverschoben und damit
+   den Rückweg gelöscht. Die Regel ist in §7b ausdrücklich widerrufen: Sicherungen sind fest,
+   `branch -f` / `tag -f` / Force-Push darauf sind verboten; zusätzliche Zustände bekommen einen
+   neuen Namen. Der historische Tag bleibt unverändert, der Widerruf steht in der Doku.
+
+Dieser Nachtrag und die §7b-Korrektur sind **reine Doku-Änderungen**. Spielcode, Solver, Schalter,
+Levels und Tests werden hier nicht angefasst. Der Sicherungspunkt `2db5581` bleibt liegen, auch
+wenn `main` durch diesen Eintrag weiterläuft.
+
+---
+
+*Stand: 2026-12-02. Letzte vor diesem Nachtrag gemessene `main`-Position: `2db5581`;
+Sicherungspunkte siehe `HANDOFF.md` §7b.*

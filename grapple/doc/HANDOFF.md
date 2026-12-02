@@ -284,7 +284,7 @@ beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte s
 | Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
 |---|---|---|---|
 | `backup/pre-ai-studio-2026-10-13` (Branch) und `pre-ai-studio-2026-10-13` (Tag) | `8476696` | 2026-10-13 22:40 UTC | der Stand **unmittelbar vor** der ersten Verbindung mit dem App Builder |
-| `backup/pre-ai-studio-2026-12-01` (Branch) + `snapshot/pre-ai-studio-2026-12-01` (Tag) | `main` bei Einrichtung der Verbindung | 2026-12-01 | der **aktuelle** Stand von `main`, gesichert als exakte Kopie |
+| `backup/pre-ai-studio-2026-12-01` (Branch) + `snapshot/pre-ai-studio-2026-12-01` (Tag) | `2db5581` | 2026-12-01 | der Stand von `main` **bei Einrichtung** der Verbindung, gesichert als exakte Kopie |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -295,13 +295,24 @@ weil git den Namen beiden auflöst (Warnung `refname ... is ambiguous`). Deshalb
 git for-each-ref --format='%(refname)' refs/heads refs/tags   # keine zwei Einträge mit gleichem Restnamen
 ```
 
-⚠ **Der Commit des zweiten Punktes steht hier bewusst nicht als Zahl.** Er wird beim Verschieben von
-`main` mitgezogen (`git branch -f backup/... main` + `git tag -f -a snapshot/... main`, beides neu gepusht), sonst ist die Doku lügender
-als die Referenz. Nach jeder Aktualisierung nachprüfen:
+⚠ **Sicherungspunkte sind fest. Niemals mit `main` verschieben.** Eine Urfassung dieses Abschnitts
+(und die Botschaft des neueren Tags) verlangte, Branch und Tag bei jeder `main`-Änderung mitzuziehen
+(`git branch -f … main`, `git tag -f -a … main`). **Das war falsch und ist hiermit widerrufen:**
+ein mitwandernder Backup-Punkt ist kein Rückweg mehr – spätestens der erste App-Builder-Commit hätte
+genau die Sicherung verschoben, auf die man hätte zurückfallen wollen. Feste Regel:
+
+- Auf `refs/heads/backup/*` und die Sicherungs-Tags wird **niemals** `branch -f`, `tag -f` oder
+  ein Force-Push angewendet. Auch für KI-Agenten gilt: `main` bearbeiten, die Sicherungen nicht anfassen.
+- `main` läuft weiter; dass Backup und `main` danach **nicht** mehr übereinstimmen, ist der Beweis,
+  dass die Sicherung funktioniert, kein Dokumentationsfehler.
+- Wer einen zusätzlichen Zustand sichern will, legt einen neuen Punkt **neben** den alten: neuer
+  Name mit neuem Datum, alter Punkt bleibt unverändert liegen.
+
+Nachprüfen (gegen die festgehaltenen Zahlen, nicht gegen das inzwischen weitergelaufene `main`):
 
 ```bash
-git rev-parse main backup/pre-ai-studio-2026-12-01              # muss zweimal dasselbe liefern
-git rev-parse snapshot/pre-ai-studio-2026-12-01^{commit}        # Ziel des Tags (Tag-Objekt != Commit)
+git rev-parse backup/pre-ai-studio-2026-12-01                   # muss 2db5581… liefern
+git rev-parse 'snapshot/pre-ai-studio-2026-12-01^{commit}'      # dasselbe; Tag-Objekt != Commit
 ```
 
 Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
@@ -309,13 +320,22 @@ Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner
 Code**. Wer also den Spiel-Inhalt zurückwill, kann jeden der beiden nehmen; wer die Doku vollständig
 haben will, nimmt den neueren.
 
-Beim Anlegen geprüft: `main^{tree}` = `backup/pre-ai-studio-2026-10-13^{tree}` =
-`f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f` — die ältere Sicherung enthält also byte-genau dieselben
-Dateien wie das `main` jenes Tages. Für den neueren Punkt gilt das erst **nach** dem letzten
-Mitziehen; nachprüfen statt glauben:
+Nachgeprüft am **2026-12-02**, direkt gegen die gepuschten Remote-Refs:
+
+| Prüfung | Ergebnis |
+|---|---|
+| `origin/main`, `origin/backup/pre-ai-studio-2026-12-01`, Ziel von `snapshot/pre-ai-studio-2026-12-01` | alle drei `2db5581697f7005eb9e1886323ff6f6e5eca9413` |
+| `main^{tree}` und `backup/pre-ai-studio-2026-12-01^{tree}` | beide `6523787d5b7f25995262855fe3ccc852d7d2667b`, `git diff --stat` zwischen beiden: leer |
+| älterer Punkt `origin/backup/pre-ai-studio-2026-10-13` | `8476696`, Baum `f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f` — wie bei Anlage protokolliert |
+| Namensauflösung | `for-each-ref` über Branches und Tags: kein doppelter Restname |
+
+Der neuere Sicherungs-Tag enthält in seiner Botschaft noch den Satz „Wird bei jeder neuerlichen
+Sicherung mitgitgezogen“. Der Tag ist ein historisches Objekt und wird **nicht** umgeschrieben;
+maßgeblich ist die widerrufende Regel oben. Wer nur die Tag-Botschaft liest, liest damit eine
+überholte Anweisung.
 
 ```bash
-git rev-parse main^{tree} backup/pre-ai-studio-2026-12-01^{tree}   # beide Zeilen müssen gleich sein
+git rev-parse backup/pre-ai-studio-2026-12-01^{tree}   # muss 6523787d… bleiben
 ```
 
 **Wiederherstellen** (der jeweils neuere ist der sinnvolle):
@@ -323,6 +343,7 @@ git rev-parse main^{tree} backup/pre-ai-studio-2026-12-01^{tree}   # beide Zeile
 ```bash
 git fetch origin --tags
 git checkout -B restore backup/pre-ai-studio-2026-12-01   # exakte Kopie des gesicherten main
+# bewusst: überschreibt App-Builder-Arbeit auf main. Vorher deren Stand als neuen Branch pushen.
 git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
 # Vergleich, was der App Builder seitdem geändert hat:
 git diff --stat backup/pre-ai-studio-2026-12-01 main
@@ -333,7 +354,8 @@ Beide Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
 `git tag -l -n30 snapshot/pre-ai-studio-2026-12-01` bzw. `git tag -l -n30 pre-ai-studio-2026-10-13`.
 
 ⚠ **Der Sicherungspunkt schützt nur GitHub-seitig.** Der lokale Arbeitsbaum hat seinen `.git`-Ordner
-in diesem Projekt schon dreimal verloren (`02_rope.js`-Geschichte, 2026-10). Ein Branch und ein Tag auf
+in diesem Projekt schon mehrmals verloren (`02_rope.js`-Geschichte, 2026-10; erneut am 2026-12-02
+vorgefunden und aus dem Remote rekonstruiert). Ein Branch und ein Tag auf
 GitHub überleben das, eine lokale Kopie nicht. Nach jeder Session also prüfen, dass der Stand **gepusht**
 ist — `git status -sb` muss `main...origin/main` ohne `ahead` zeigen.
 
