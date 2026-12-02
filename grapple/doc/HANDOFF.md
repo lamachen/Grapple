@@ -311,7 +311,9 @@ genau die Sicherung verschoben, auf die man hätte zurückfallen wollen. Feste R
 Nachprüfen (gegen die festgehaltenen Zahlen, nicht gegen das inzwischen weitergelaufene `main`):
 
 ```bash
-git rev-parse backup/pre-ai-studio-2026-12-01                   # muss 2db5581… liefern
+# im frischen Klon heißen die Sicherungen origin/backup/…; eine lokale Branch dieses Namens
+# existiert nur dort, wo sie bei der Anlage angelegt wurde
+git rev-parse origin/backup/pre-ai-studio-2026-12-01            # muss 2db5581… liefern
 git rev-parse 'snapshot/pre-ai-studio-2026-12-01^{commit}'      # dasselbe; Tag-Objekt != Commit
 ```
 
@@ -335,19 +337,19 @@ maßgeblich ist die widerrufende Regel oben. Wer nur die Tag-Botschaft liest, li
 überholte Anweisung.
 
 ```bash
-git rev-parse backup/pre-ai-studio-2026-12-01^{tree}   # muss 6523787d… bleiben
+git rev-parse origin/backup/pre-ai-studio-2026-12-01^{tree}   # muss 6523787d… bleiben
 ```
 
 **Wiederherstellen** (der jeweils neuere ist der sinnvolle):
 
 ```bash
 git fetch origin --tags
-git checkout -B restore backup/pre-ai-studio-2026-12-01   # exakte Kopie des gesicherten main
+git checkout -B restore origin/backup/pre-ai-studio-2026-12-01   # exakte Kopie des gesicherten main
 # bewusst: überschreibt App-Builder-Arbeit auf main. Vorher deren Stand als neuen Branch pushen.
 git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
 # Vergleich, was der App Builder seitdem geändert hat:
-git diff --stat backup/pre-ai-studio-2026-12-01 main
-git log --oneline  backup/pre-ai-studio-2026-12-01..main
+git diff --stat origin/backup/pre-ai-studio-2026-12-01 main
+git log --oneline  origin/backup/pre-ai-studio-2026-12-01..main
 ```
 
 Beide Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
