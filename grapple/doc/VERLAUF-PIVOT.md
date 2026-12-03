@@ -995,5 +995,42 @@ wenn `main` durch diesen Eintrag weiterläuft.
 
 ---
 
-*Stand: 2026-12-02. Dritter Sicherungspunkt: `cb845c5`; die älteren Punkte `2db5581` und
-`8476696` unverändert. Details: `HANDOFF.md` §7b.*
+## 17. Nachtrag 2026-12-03 — Backup-Frage erneut geprüft, vierter Punkt
+
+Wörtlich dieselbe Frage wie in Abschnitt 16: „Haben wir noch die Branch mit der exakten Kopie
+der `main`, also ein Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App
+Builder verbunden wird?“
+
+**Ja — alle drei bestehenden Punkte liegen unverändert auf GitHub.** Nachgeprüft per
+`git ls-remote` und `git rev-parse`, nicht aus der Sitzungszusammenfassung:
+`backup/pre-ai-studio-2026-10-13` = `8476696`, `backup/pre-ai-studio-2026-12-01` = `2db5581`,
+`backup/pre-ai-studio-2026-12-02` = `cb845c5`. Jeder Punkt hat seinen annotierten Tag.
+
+**Der aktuelle `main` war inzwischen weitergelaufen:** `1a6b8ce` statt `cb845c5`. Der Abstand
+ist genau ein reiner Doku-Commit (`1a6b8ce`, HANDOFF §7b + dieser Verlauf). Seit `8476696`
+sind ausschließlich drei Doku-Dateien geändert worden (`HANDOFF.md`, `MELDUNGEN.md`,
+`VERLAUF-PIVOT.md`); kein `src/`, kein Test, kein Schalter.
+
+**Vierter Punkt angelegt, alte Punkte nicht angefasst** (Fest-Regel aus §7b):
+Branch `backup/pre-ai-studio-2026-12-03` und Tag `snapshot/pre-ai-studio-2026-12-03`
+zeigen beide auf `1a6b8ce0ac7fc1484d0d53a6464127ca480ab82d`, Baum auf allen drei Seiten
+(Commit, Branch, Tag-Ziel) `994b01a66def66c332ac31a87044475407142e4b`.
+`git diff --stat backup/pre-ai-studio-2026-12-03 origin/main` ist leer; die Remote-Zweige
+wurden nach dem Push per `ls-remote` erneut gelesen und bestätigen dasselbe Objekt.
+Der Doku-Nachtrag, der diesen Punkt beschreibt, läuft danach als eigener Commit auf `main`
+weiter — der Sicherungspunkt selbst bleibt auf `1a6b8ce` stehen.
+
+**Suite auf dem gesicherten Stand erneut gemessen:** `test_sim` 213 bestanden / 0 fehlgeschlagen /
+4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL, `test_replay` R1–R3 sauber, Browser-Smoke bestanden,
+`check_panel` 29 Slider + 6 Schalter, `test_edgecross` 31/31; Build 350.3 KB.
+
+**Arbeitsfall .git erneut beobachtet:** zu Beginn dieser Antwort fehlte `.git` im lokalen
+Arbeitsbaum erneut; der Baum selbst war der ältere Stand `8476696`. Nach der Rezeptur in
+Abschnitt 2, Arbeitsfalle 3: frischer Klon, `diff -rq` gegen den alten Baum (Abweichung nur
+in denselben drei Doku-Dateien plus das nicht versionierte, gebaute `index.html`), Klon als
+Arbeitsbaum übernommen. Kein Datenverlust, weil alles bereits gepusht war.
+
+---
+
+*Stand: 2026-12-03. Vierter Sicherungspunkt: `1a6b8ce` (Branch + Tag `…-2026-12-03`); die
+älteren Punkte `cb845c5`, `2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b.*

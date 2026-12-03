@@ -278,15 +278,16 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 ## 7b. Sicherungspunkte rund um die Übergabe an den AI Studio App Builder
 
-Der Zustand von `main` ist **dreimal** gesichert — jeweils als Branch **und** als annotierter Tag,
+Der Zustand von `main` ist **viermal** gesichert — jeweils als Branch **und** als annotierter Tag,
 beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
-Der jüngste Punkt ist `backup/pre-ai-studio-2026-12-02` (`cb845c5`).
+Der jüngste Punkt ist `backup/pre-ai-studio-2026-12-03` (`1a6b8ce`).
 
 | Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
 |---|---|---|---|
 | `backup/pre-ai-studio-2026-10-13` (Branch) und `pre-ai-studio-2026-10-13` (Tag) | `8476696` | 2026-10-13 22:40 UTC | der Stand **unmittelbar vor** der ersten Verbindung mit dem App Builder |
 | `backup/pre-ai-studio-2026-12-01` (Branch) + `snapshot/pre-ai-studio-2026-12-01` (Tag) | `2db5581` | 2026-12-01 | der Stand von `main` **bei Einrichtung** der Verbindung, gesichert als exakte Kopie |
-| `backup/pre-ai-studio-2026-12-02` (Branch) + `snapshot/pre-ai-studio-2026-12-02` (Tag) | `cb845c5` | 2026-12-02 | der Stand von `main` am 02.12.; **diesen nehmen** für einen Rückfall, die älteren bleiben liegen |
+| `backup/pre-ai-studio-2026-12-02` (Branch) + `snapshot/pre-ai-studio-2026-12-02` (Tag) | `cb845c5` | 2026-12-02 | der Stand von `main` am 02.12.; bleibt unverändert liegen |
+| `backup/pre-ai-studio-2026-12-03` (Branch) + `snapshot/pre-ai-studio-2026-12-03` (Tag) | `1a6b8ce` | 2026-12-03 | der Stand von `main` bei der erneuten Prüfung am 03.12.; **diesen nehmen** für einen Rückfall, die älteren bleiben liegen |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -315,8 +316,8 @@ Nachprüfen (gegen die festgehaltenen Zahlen, nicht gegen das inzwischen weiterg
 ```bash
 # im frischen Klon heißen die Sicherungen origin/backup/…; eine lokale Branch dieses Namens
 # existiert nur dort, wo sie bei der Anlage angelegt wurde
-git rev-parse origin/backup/pre-ai-studio-2026-12-02            # muss cb845c5… liefern
-git rev-parse 'snapshot/pre-ai-studio-2026-12-02^{commit}'      # dasselbe; Tag-Objekt != Commit
+git rev-parse origin/backup/pre-ai-studio-2026-12-03            # muss 1a6b8ce… liefern
+git rev-parse 'snapshot/pre-ai-studio-2026-12-03^{commit}'      # dasselbe; Tag-Objekt != Commit
 ```
 
 Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
@@ -340,6 +341,17 @@ Am selben Tag kam der dritte Punkt dazu: `backup/pre-ai-studio-2026-12-02` und
 `0a5962d603d793484cfa459c4268f6ea87cff335`, `git diff --stat` zwischen beiden: leer.
 Die beiden älteren Punkte sind unverändert.
 
+Nachgeprüft am **2026-12-03**, ebenfalls direkt gegen den Remote: alle drei älteren Punkte
+unverändert; `main` inzwischen einen reinen Doku-Commit weiter auf
+`1a6b8ce0ac7fc1484d0d53a6464127ca480ab82d`. Der vierte Punkt
+`backup/pre-ai-studio-2026-12-03` + Tag `snapshot/pre-ai-studio-2026-12-03` fixiert genau
+diesen Stand: Baum dreiseitig (Commit, Branch, Tag-Ziel)
+`994b01a66def66c332ac31a87044475407142e4b`, `git diff --stat` zum damaligen `origin/main`:
+leer, beide Refs nach dem Push per `ls-remote` zurückgelesen. Seit `8476696` ist ausschließlich
+Doku geändert (`HANDOFF.md`, `MELDUNGEN.md`, `VERLAUF-PIVOT.md`), kein Spielcode.
+Suite auf dem gesicherten Stand erneut: 213/0/4 XFAIL, 9/0/4 XFAIL, Replay sauber, Browser
+bestanden, 29 Slider + 6 Schalter, Edgecross 31/31, Build 350.3 KB.
+
 Der Sicherungs-Tag vom 01.12. enthält in seiner Botschaft noch den Satz „Wird bei jeder neuerlichen
 Sicherung mitgitgezogen“. Der Tag ist ein historisches Objekt und wird **nicht** umgeschrieben;
 maßgeblich ist die widerrufende Regel oben. Wer nur die Tag-Botschaft liest, liest damit eine
@@ -347,28 +359,30 @@ maßgeblich ist die widerrufende Regel oben. Wer nur die Tag-Botschaft liest, li
 
 ```bash
 git rev-parse 'origin/backup/pre-ai-studio-2026-12-02^{tree}'   # muss 0a5962d6… bleiben
+git rev-parse 'origin/backup/pre-ai-studio-2026-12-03^{tree}'   # muss 994b01a66… bleiben
 ```
 
 **Wiederherstellen** (der jeweils neuere ist der sinnvolle):
 
 ```bash
 git fetch origin --tags
-git checkout -B restore origin/backup/pre-ai-studio-2026-12-02   # exakte Kopie des gesicherten main
+git checkout -B restore origin/backup/pre-ai-studio-2026-12-03   # exakte Kopie des gesicherten main
 # bewusst: überschreibt App-Builder-Arbeit auf main. Vorher deren Stand als neuen Branch pushen.
 git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
 # Vergleich, was der App Builder seitdem geändert hat:
-git diff --stat origin/backup/pre-ai-studio-2026-12-02 main
-git log --oneline  origin/backup/pre-ai-studio-2026-12-02..main
+git diff --stat origin/backup/pre-ai-studio-2026-12-03 main
+git log --oneline  origin/backup/pre-ai-studio-2026-12-03..main
 ```
 
 Die beiden älteren Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
 `git tag -l -n30 snapshot/pre-ai-studio-2026-12-01` bzw. `git tag -l -n30 pre-ai-studio-2026-10-13`.
-Der jüngste Tag hält dagegen die Fest-Regel und die Vorgängerpunkte fest;
-seit `2db5581` ist nur Doku dazugekommen, kein Spielcode.
+Der Tag vom 02.12. hält die Fest-Regel und die Vorgängerpunkte fest; der jüngste Tag vom 03.12.
+wiederholt Fest-Regel, Vorgängerpunkte und nennt die Suite-Zahlen des gesicherten Standes.
+Seit `2db5581` ist nur Doku dazugekommen, kein Spielcode.
 
 ⚠ **Der Sicherungspunkt schützt nur GitHub-seitig.** Der lokale Arbeitsbaum hat seinen `.git`-Ordner
-in diesem Projekt schon mehrmals verloren (`02_rope.js`-Geschichte, 2026-10; erneut am 2026-12-02
-vorgefunden und aus dem Remote rekonstruiert). Ein Branch und ein Tag auf
+in diesem Projekt schon mehrmals verloren (`02_rope.js`-Geschichte, 2026-10; am 2026-12-02 und
+erneut am 2026-12-03 vorgefunden und aus dem Remote rekonstruiert). Ein Branch und ein Tag auf
 GitHub überleben das, eine lokale Kopie nicht. Nach jeder Session also prüfen, dass der Stand **gepusht**
 ist — `git status -sb` muss `main...origin/main` ohne `ahead` zeigen.
 
