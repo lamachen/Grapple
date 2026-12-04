@@ -1032,5 +1032,46 @@ Arbeitsbaum übernommen. Kein Datenverlust, weil alles bereits gepusht war.
 
 ---
 
-*Stand: 2026-12-03. Vierter Sicherungspunkt: `1a6b8ce` (Branch + Tag `…-2026-12-03`); die
-älteren Punkte `cb845c5`, `2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b.*
+## 18. Nachtrag 2026-12-04 — Backup-Frage erneut beantwortet, fünften Punkt geprüft und dokumentiert
+
+Wieder dieselbe Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, also ein
+Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden wird?“
+
+**Ja.** Direkt gegen den Remote gelesen (`git ls-remote`), nicht aus der Sitzungszusammenfassung:
+Auf GitHub liegen fünf Sicherungspunkte als Branch **und** annotierter Tag. Der jüngste —
+`backup/pre-ai-studio-2026-12-04` + Tag `snapshot/pre-ai-studio-2026-12-04` — zeigt auf
+`b415dc2503de45cfbb2a361f5256d73cd58e1902`, exakt das damalige `main`. Commit, Branch und
+Tag-Ziel haben dreiseitig denselben Baum `2f71052f4efa9d53cecaeefeb309495b7df76296`;
+`git diff --stat origin/main origin/backup/pre-ai-studio-2026-12-04` ist **leer**. Die vier
+älteren Punkte sind unverändert: `8476696` (13.10.), `2db5581` (01.12.), `cb845c5` (02.12.),
+`1a6b8ce` (03.12.). Branch- und Tagnamen sind verschieden (`backup/…` gegen `snapshot/…`),
+die in §7b dokumentierte Namensfalle tritt nicht auf.
+
+**Doku-Lücke gefunden und geschlossen:** Dieser fünfte Punkt war bereits angelegt (seine
+Tag-Botschaft trägt das Datum 04.12. und die Fest-Regel), fehlte aber noch in HANDOFF und
+diesem Verlauf. Abschnitt 7b führt jetzt alle fünf Punkte; der Rückfall nimmt den neuesten.
+Der Sicherungspunkt selbst wurde **nicht** angefasst — keine branch -f, kein tag -f, kein
+Force-Push; er bleibt dauerhaft auf `b415dc2` stehen, auch wenn `main` weitergelaufen ist.
+
+**Suiten erneut auf dem exakten gesicherten Stand gemessen:** `test_sim` 213 bestanden /
+0 fehlgeschlagen / 4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL, `test_replay` R1–R3 sauber,
+Browser-Smoke bestanden, `check_panel` 29 Slider + 6 Schalter, `test_edgecross` 31/31;
+Build 350.3 KB. Der Arbeitsbaum wurde vorher per `git diff --exit-code` gegen den
+gesicherten Stand geprüft: bytegleich, keine Abweichung.
+
+**Arbeitsfall .git zum dritten Mal in Folge:** Auch diesmal fehlte `.git` im lokalen
+Arbeitsbaum. Der Baum selbst war per `git diff --stat 8476696` (leer) gegen den alten
+Merker-Endpunkt verifiziert. Git-Metadaten durch `git init` + `fetch` + `reset` aus dem
+Remote zurückgelegt, ohne den Arbeitsbaum zu überschreiben; die drei gegenüber `main`
+veralteten Doku-Dateien aus dem Remote zurückgeholt. Arbeitsbaum danach sauber, kein
+Datenverlust, weil alles bereits gepusht war.
+
+Dieser Nachtrag ist eine **reine Doku-Änderung** (`HANDOFF.md`, dieser Verlauf). Spielcode,
+Solver, Schalter, Levels und Tests werden nicht angefasst. Wie bei den vier Punkten zuvor
+läuft die Beschreibung des Sicherungspunkts als eigener Doku-Commit auf `main` weiter;
+die Sicherung bleibt auf ihrem alten Commit unverrückt.
+
+---
+
+*Stand: 2026-12-04. Fünfter Sicherungspunkt: `b415dc2` (Branch + Tag `…-2026-12-04`); die
+älteren Punkte `1a6b8ce`, `cb845c5`, `2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b.*
