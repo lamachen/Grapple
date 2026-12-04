@@ -1073,5 +1073,43 @@ die Sicherung bleibt auf ihrem alten Commit unverrückt.
 
 ---
 
-*Stand: 2026-12-04. Fünfter Sicherungspunkt: `b415dc2` (Branch + Tag `…-2026-12-04`); die
-älteren Punkte `1a6b8ce`, `cb845c5`, `2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b.*
+## 19. Nachtrag 2026-12-04 (zweiter Check) — sechster Sicherungspunkt, exakte Kopie von `f5a81fe`
+
+Wieder dieselbe Frage nach der Branch mit der exakten Kopie der `main` als Backup für den
+App-Builder-Anschluss. **Diesmal war die kurze Antwort nicht mehr „ja, der jüngste Punkt ist
+aktuell“**: gemessen wurde, dass `main` seit dem fünften Punkt um genau einen reinen
+Doku-Commit weitergelaufen war (`b415dc2` → `f5a81fe`, Abstand: `HANDOFF.md` +38/−12 und
+dieser Verlauf +45/−2, kein `src/`, kein Test, kein Schalter).
+
+**Vor der Anlage geprüft:** alle fünf älteren Punkte per `git ls-remote` gegen die
+festgehaltenen Hashs gelesen — `8476696`, `2db5581`, `cb845c5`, `1a6b8ce`, `b415dc2`, alle
+unverändert, jeweils Branch + annotierter Tag. Baumvergleich gegen das damalige `main`:
+keiner der fünf Punkte war noch eine exakte Kopie des jetzigen `main`.
+
+**Sechster Punkt angelegt, fünf alte nicht angefasst:** Branch `backup/main-f5a81fe` und
+annotierter Tag `snapshot/main-f5a81fe`, beide auf
+`f5a81fe3e328acd3ee846ec77b97ddfdd1ccfc28`. Nach dem Push per `ls-remote` beide Refs
+zurückgelesen: dasselbe Objekt. Baum dreiseitig (Commit, Branch; Tag-Ziel per Remote
+bestätigt) `9ad7999ccb70abf3de0543bc7a1676492082c799`;
+`git diff --stat main backup/main-f5a81fe` **leer**. Name mit Commit statt neuem Datum:
+ein festpunkt `…-2026-12-04` lag bereits und durfte nicht verschoben werden (Fest-Regel
+aus §7b); kein Force-Push, kein `branch -f`, kein `tag -f`.
+
+**Suiten auf diesem exakten Stand gemessen:** `test_sim` 213 bestanden / 0 fehlgeschlagen /
+4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL, `test_replay` R1–R3 sauber, Browser-Smoke bestanden,
+`check_panel` 29 Slider + 6 Schalter, `test_edgecross` 31/31; Build 350.3 KB (361.243 Bytes).
+
+**Arbeitsfall .git abermals beobachtet:** zu Beginn fehlte `.git` erneut; der Arbeitsbaum
+war der alte Stand `8476696` (die drei abweichenden Doku-Dateien bytegleich zu diesem
+Commit, aus der Historie verlustfrei wiederholbar). Nach Rezeptur aus Abschnitt 2:
+frischer Klon, Vergleich, `.git` übernommen, drei Doku-Dateien aus dem aktuellen `main`
+zurückgeholt. Arbeitsbaum danach sauber auf `f5a81fe`.
+
+Diese Beschreibung läuft wie bisher als eigener Doku-Commit auf `main` weiter; der
+Sicherungspunkt selbst bleibt unverrückt auf `f5a81fe` stehen.
+
+---
+
+*Stand: 2026-12-04. Sechster Sicherungspunkt: `f5a81fe` (Branch `backup/main-f5a81fe` + Tag
+`snapshot/main-f5a81fe`); die älteren Punkte `b415dc2`, `1a6b8ce`, `cb845c5`, `2db5581` und
+`8476696` unverändert. Details: `HANDOFF.md` §7b und Abschnitt 19.*
