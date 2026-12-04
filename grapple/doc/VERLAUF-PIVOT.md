@@ -1105,6 +1105,11 @@ Commit, aus der Historie verlustfrei wiederholbar). Nach Rezeptur aus Abschnitt 
 frischer Klon, Vergleich, `.git` übernommen, drei Doku-Dateien aus dem aktuellen `main`
 zurückgeholt. Arbeitsbaum danach sauber auf `f5a81fe`.
 
+**Gleichzeitige Doppelanlagen:** Beim Zurücklesen lagen zwei weitere Branch/Tag-Paare auf
+demselben Commit — `…-2026-12-04-v2` und `…-2026-12-04b`. Baumidentität mit
+`backup/main-f5a81fe` nachgemessen (`9ad7999ccb70abf3de0543bc7a1676492082c799`). Nicht verschoben
+und nicht als zusätzlicher Zustand gezählt; geführt bleibt der hier beschriebene Punkt.
+
 Diese Beschreibung läuft wie bisher als eigener Doku-Commit auf `main` weiter; der
 Sicherungspunkt selbst bleibt unverrückt auf `f5a81fe` stehen.
 

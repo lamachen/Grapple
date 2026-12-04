@@ -4,7 +4,8 @@
 Builder, eine frische Agent-Session, oder ein Mensch nach längerer Pause. Diese Datei ist der
 Einstieg. Sie ist kurz gehalten und verweist statt zu wiederholen.
 
-**Stand:** `main` = `19e0775`, 2026-10-13. Arbeitsbaum sauber, alles gepusht.
+**Stand:** Spielcode seit `8476696` unverändert, geprüft am 2026-12-04. Auf `main` liegen seither
+nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
 **Ausgeliefert wird:** `wrapSolver: 'legacy'`. Der pivot-Modus ist ein Experiment hinter einem
 Schalter und nicht abgenommen.
 
@@ -281,6 +282,12 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 Der Zustand von `main` ist **sechsmal** gesichert — jeweils als Branch **und** als annotierter Tag,
 beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
 Der jüngste Punkt ist `backup/main-f5a81fe` (`f5a81fe`, zweiter Check am 04.12.).
+
+Während dieses Checks sind zwei gleichwertige Kopien zusätzlich entstanden:
+`backup/pre-ai-studio-2026-12-04-v2` und `backup/pre-ai-studio-2026-12-04b`, jeweils mit einem
+Tag `snapshot/…` gleichen Namens. Alle drei zeigen auf `f5a81fe` und haben denselben Baum
+`9ad7999ccb70abf3de0543bc7a1676492082c799`. Sie sind **keine neueren Stände** und bleiben
+unverändert liegen. Geführt und für den Rückfall vorgesehen bleibt `backup/main-f5a81fe`.
 
 | Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
 |---|---|---|---|
