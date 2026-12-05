@@ -1115,6 +1115,76 @@ Sicherungspunkt selbst bleibt unverrückt auf `f5a81fe` stehen.
 
 ---
 
-*Stand: 2026-12-04. Sechster Sicherungspunkt: `f5a81fe` (Branch `backup/main-f5a81fe` + Tag
-`snapshot/main-f5a81fe`); die älteren Punkte `b415dc2`, `1a6b8ce`, `cb845c5`, `2db5581` und
-`8476696` unverändert. Details: `HANDOFF.md` §7b und Abschnitt 19.*
+## 20. Nachtrag 2026-12-05 — Backup-Frage erneut geprüft, siebter Punkt als exakte Kopie des dokumentierten `main`
+
+Wieder dieselbe Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, also ein
+Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden wird?“
+
+**Die Punkte sind alle noch da. Aber keiner war mehr eine exakte Kopie des heutigen `main`.**
+Direkt gegen den Remote gelesen (`git ls-remote` + `git rev-parse …^{tree}`), nicht aus einer
+Sitzungszusammenfassung:
+
+| Geführter Punkt | Commit (unverändert) | Baum |
+|---|---|---|
+| `backup/pre-ai-studio-2026-10-13` | `8476696` | `f7710eb9a20c4bcd36cb8bcdbf58d759f77c564f` |
+| `backup/pre-ai-studio-2026-12-01` | `2db5581` | `6523787d5b7f25995262855fe3ccc852d7d2667b` |
+| `backup/pre-ai-studio-2026-12-02` | `cb845c5` | `0a5962d603d793484cfa459c4268f6ea87cff335` |
+| `backup/pre-ai-studio-2026-12-03` | `1a6b8ce` | `994b01a66def66c332ac31a87044475407142e4b` |
+| `backup/pre-ai-studio-2026-12-04` | `b415dc2` | `2f71052f4efa9d53cecaeefeb309495b7df76296` |
+| `backup/main-f5a81fe` | `f5a81fe` | `9ad7999ccb70abf3de0543bc7a1676492082c799` |
+
+Die zwei Gleichwert-Kopien `backup/pre-ai-studio-2026-12-04-v2` und
+`backup/pre-ai-studio-2026-12-04b` liegen ebenfalls noch auf `f5a81fe` mit diesem Baum.
+Keiner dieser acht Branch-Refs wurde verändert.
+
+**Abstand zum heutigen `main`:** `5c62e35`, also zwei reine Doku-Commits nach `f5a81fe`
+(`b7d0c09`, `5c62e35`). `git diff --stat f5a81fe main` ändert ausschließlich `HANDOFF.md` und
+`VERLAUF-PIVOT.md`. Über die ganze Strecke seit `8476696` sind es ebenfalls nur die drei
+Doku-Dateien `HANDOFF.md`, `MELDUNGEN.md`, `VERLAUF-PIVOT.md` — kein `src/`, kein Test,
+kein Schalter, keine Leveländerung.
+
+**Siebter Punkt: `backup/pre-ai-studio-2026-12-05` + annotierter Tag
+`snapshot/pre-ai-studio-2026-12-05`.** Name nach Datum, weil die datierten Punkte vom 04.12.
+fest liegen und nicht verschoben werden dürfen. **Diesmal zuerst die Doku, dann die Sicherung:**
+
+1. diesen Nachtrag und `HANDOFF.md` §7b als Doku-Commit auf `main` pushen;
+2. Branch `backup/pre-ai-studio-2026-12-05` auf das dadurch aktuelle `main` setzen und pushen;
+3. Branch gegen `ls-remote` zurücklesen, Baumvergleich und `git diff --exit-code main backup/…`
+   ausführen, alle älteren Punkte erneut auf ihre festgehaltenen Hashs prüfen;
+4. erst danach den annotierten Tag anlegen, dessen Botschaft den gemessenen Commit-, Baum- und
+   Prüfbefund sowie die Fest-Regel trägt, und den Tag pushen; ihn ebenfalls zurücklesen.
+
+Der Grund für die umgekehrte Reihenfolge ist rein praktisch: bei den ersten sechs Punkten lief
+die Beschreibung des Sicherungspunkts als **nachfolgender** Doku-Commit auf `main` weiter,
+sodass der neue Punkt sofort einen Commit hinter dem damaligen `main` lag. Beim siebten Punkt
+sichert der Punkt den Stand, **der seine eigene Beschreibung enthält**. Ab Anlage gilt wieder
+ausnahmslos die Fest-Regel aus §7b: kein `branch -f`, kein `tag -f`, kein Force-Push, kein
+Mitwandern mit `main`. Der Hash des Ziel-Commits steht nicht in diesem Markdown, weil er vor
+dem eigenen Commit nicht bekannt sein kann; er steht im Tag und ist am Ref ablesbar
+(`git rev-parse origin/backup/pre-ai-studio-2026-12-05`, `git tag -l -n40 snapshot/…`).
+
+**Suiten auf diesem Stand gemessen:** `test_sim` 213 bestanden / 0 fehlgeschlagen / 4 XFAIL,
+`test_wrap` 9 / 0 / 4 XFAIL, `test_replay` R1–R3 sauber, Browser-Smoke bestanden,
+`check_panel` 29 Slider + 6 Schalter, `test_edgecross` 31/31; Build 350.3 KB (361.243 Bytes).
+
+**Arbeitsfall `.git` erneut beobachtet:** zu Beginn fehlte `.git` im Arbeitsbaum. Der Baum
+selbst wurde dateiweise gegen einen frischen Klon geprüft: alle 41 versionierten Dateien
+waren bytegleich zu `8476696`, abweichend nur die drei Doku-Dateien gegenüber dem aktuellen
+`main`, zusätzlich das nicht versionierte gebaute `grapple/index.html`. Nach der Rezeptur aus
+Abschnitt 2, Arbeitsfalle 3: Klon gezogen, Git-Metadaten in den vorhandenen Baum zurückgelegt,
+die drei Doku-Dateien auf `main` gebracht. Danach sauber, kein Datenverlust — alles war bereits
+gepusht. Das bestätigt erneut, warum die Sicherung auf GitHub liegt und nicht im lokalen Baum.
+
+**Grenze dieser Sicherung:** sie sichert den `main`-Stand als Commit, Baum und Historie auf
+GitHub (Branch plus annotierter Tag). Sie ist kein Snapshot der AI-Studio-Projektseite, keine
+Sicherung von Build-Artefakten (`grapple/index.html` ist absichtlich nicht versioniert und
+mit `tools/build.py` reproduzierbar) und kein Nachweis dessen, was der App Builder dort selbst
+speichert. Mantle/Vault und `aimLayer` bleiben dokumentiertes Vorhaben, IK fest eingeplante,
+zurückgestellte Arbeit; dieser Nachtrag ändert keinen Spielcode.
+
+---
+
+*Stand: 2026-12-05. Siebter Sicherungspunkt: `backup/pre-ai-studio-2026-12-05` + Tag
+`snapshot/pre-ai-studio-2026-12-05`, angelegt auf dem `main`-Commit dieses Nachtrags;
+Commit/Baum/Prüfbefund im Tag. Die älteren Punkte `f5a81fe`, `b415dc2`, `1a6b8ce`, `cb845c5`,
+`2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b und Abschnitt 20.*
