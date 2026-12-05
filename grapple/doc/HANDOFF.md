@@ -279,33 +279,37 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 ## 7b. Sicherungspunkte rund um die Übergabe an den AI Studio App Builder
 
-Der Zustand von `main` ist **siebenmal** gesichert — jeweils als Branch **und** als annotierter Tag,
-beides auf GitHub. `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
-Der jüngste Punkt ist `backup/pre-ai-studio-2026-12-05` + Tag `snapshot/pre-ai-studio-2026-12-05`
-(siebter Check am 05.12.). **Er ist eine exakte Kopie des `main`, auf dem diese Dokumentation
-steht**: anders als bei den ersten sechs Punkten wurde zuerst der Doku-Commit gepusht und erst
-dann der Sicherungspunkt auf das dadurch aktuelle `main` gesetzt. Der neue Punkt hängt damit
-nicht schon bei seiner Anlage einen Doku-Commit hinterher.
+Die Sicherungspunkte sind fest und liegen als Branch **und** annotierter Tag auf GitHub.
+`main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
+**Aktueller Rückfall ist `backup/appbuilder-entry-2026-12-05` + Tag
+`snapshot/appbuilder-entry-2026-12-05`.** Dieser Punkt wird beim siebten Check am 05.12.
+angelegt, **nachdem** die Korrektur-Doku in §7b.1 auf `main` liegt: er sichert also den Stand,
+der seine eigene Beschreibung enthält. Commit und Baum stehen in der Botschaft des Tags.
 
-Commit und Baum dieses siebten Punkts stehen unverrückbar in der Botschaft des annotierten Tags.
-Der Markdown-Text kann ihren Hash nicht enthalten, bevor der Doku-Commit existiert; nachlesen:
+⚠ **Die beiden beim siebten Check parallel aufgetauchten Zeiger vom 05.12. gehören nicht als
+Paar zu diesem neuen Punkt.** `backup/pre-ai-studio-2026-12-05` und
+`snapshot/pre-ai-studio-2026-12-05` zeigen auf **unterschiedliche** Commits; der Grund und die
+daraus folgende Regel stehen in **§7b.1**. Wer sich nur am Tag-Namen orientiert, stellt einen
+älteren Stand wieder her. Nachlesen:
 
 ```bash
 git fetch origin --tags
-git tag -l -n40 snapshot/pre-ai-studio-2026-12-05           # Commit + Baum + Prüfbefund
-git rev-parse origin/backup/pre-ai-studio-2026-12-05       # derselbe Commit
-git rev-parse 'snapshot/pre-ai-studio-2026-12-05^{commit}'  # derselbe Commit, Tag aufgelöst
+git tag -l -n40 snapshot/appbuilder-entry-2026-12-05          # Commit + Baum + Prüfbefund
+git rev-parse origin/backup/appbuilder-entry-2026-12-05      # derselbe Commit
+git rev-parse 'snapshot/appbuilder-entry-2026-12-05^{commit}' # derselbe Commit, Tag aufgelöst
+git rev-parse origin/backup/pre-ai-studio-2026-12-05         # NICHT dasselbe wie Tag-Ziel, siehe 7b.1
+git rev-parse 'snapshot/pre-ai-studio-2026-12-05^{commit}'
 ```
 
 Der bisher geführte Punkt `backup/main-f5a81fe` (`f5a81fe`, zweiter Check am 04.12.) bleibt
-unverändert liegen und ist der ältere Rückfall.
+unverändert liegen und ist ein älterer Rückfall.
 
 Während dieses Checks sind zwei gleichwertige Kopien zusätzlich entstanden:
 `backup/pre-ai-studio-2026-12-04-v2` und `backup/pre-ai-studio-2026-12-04b`, jeweils mit einem
 Tag `snapshot/…` gleichen Namens. Alle drei zeigen auf `f5a81fe` und haben denselben Baum
 `9ad7999ccb70abf3de0543bc7a1676492082c799`. Sie sind **keine neueren Stände** und bleiben
 unverändert liegen. Geführt wird dieser Stand als `backup/main-f5a81fe`; für einen Rückfall auf
-den **jüngsten** Stand nimmt man seit dem 05.12. `backup/pre-ai-studio-2026-12-05`.
+den **jüngsten** Stand nimmt man seit dem 05.12. `backup/appbuilder-entry-2026-12-05` (§7b.1).
 
 | Sicherungspunkt | Commit | Zeitpunkt | Warum genau dieser |
 |---|---|---|---|
@@ -315,7 +319,9 @@ den **jüngsten** Stand nimmt man seit dem 05.12. `backup/pre-ai-studio-2026-12-
 | `backup/pre-ai-studio-2026-12-03` (Branch) + `snapshot/pre-ai-studio-2026-12-03` (Tag) | `1a6b8ce` | 2026-12-03 | der Stand von `main` bei der erneuten Prüfung am 03.12.; bleibt unverändert liegen |
 | `backup/pre-ai-studio-2026-12-04` (Branch) + `snapshot/pre-ai-studio-2026-12-04` (Tag) | `b415dc2` | 2026-12-04 | der Stand von `main` bei der ersten Prüfung am 04.12.; bleibt unverändert liegen |
 | `backup/main-f5a81fe` (Branch) + `snapshot/main-f5a81fe` (Tag) | `f5a81fe` | 2026-12-04 | exakte Kopie des `main` beim zweiten Check am 04.12.; bleibt liegen, älterer Rückfall |
-| `backup/pre-ai-studio-2026-12-05` (Branch) + `snapshot/pre-ai-studio-2026-12-05` (Tag) | fest; Commit und Baum im Tag (siehe oben) | 2026-12-05 | exakte Kopie des `main` **nach** dem Doku-Commit dieses Checks; **diesen nehmen** für einen Rückfall, die sechs älteren bleiben liegen |
+| `backup/main-5c62e35` (Branch) + `snapshot/main-5c62e35` (Tag) | `5c62e35` | 2026-12-05 | während des siebten Checks **parallel** auf GitHub erschienen; Paar unverändert lassen, nicht verschieben |
+| `backup/pre-ai-studio-2026-12-05` (Branch) gegen `snapshot/pre-ai-studio-2026-12-05` (Tag) | Branch `71e348c`, Tag-Ziel `5c62e35` | 2026-12-05 | ⚠ **kein zusammengehöriges Paar mehr**: Branch während dieses Checks per Fast-Forward weitergeführt, Tag fest auf dem älteren Stand. Siehe §7b.1; nicht als Paar verwenden |
+| `backup/appbuilder-entry-2026-12-05` (Branch) + `snapshot/appbuilder-entry-2026-12-05` (Tag) | fest; Commit und Baum im Tag (siehe oben) | 2026-12-05 | **aktueller Rückfall**: exakte Kopie des `main` **nach** der Korrektur-Doku dieses Checks; alle älteren Punkte bleiben liegen |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -350,8 +356,11 @@ git rev-parse origin/backup/pre-ai-studio-2026-12-04            # muss b415dc2�
 git rev-parse 'snapshot/pre-ai-studio-2026-12-04^{commit}'      # dasselbe; Tag-Objekt != Commit
 git rev-parse origin/backup/main-f5a81fe                        # muss f5a81fe… liefern
 git rev-parse 'snapshot/main-f5a81fe^{commit}'                  # dasselbe; Tag-Objekt != Commit
-git rev-parse origin/backup/pre-ai-studio-2026-12-05           # siebter Punkt, fest seit 05.12.
-git rev-parse 'snapshot/pre-ai-studio-2026-12-05^{commit}'      # derselbe Fixpunkt; Hash im Tag
+git rev-parse origin/backup/pre-ai-studio-2026-12-05           # 71e348c – seit 7b.1 bekannt, nicht verschieben
+git rev-parse 'snapshot/pre-ai-studio-2026-12-05^{commit}'      # 5c62e35 – anderes Ziel, KEIN Paar dazu
+git rev-parse origin/backup/main-5c62e35                       # muss 5c62e35… bleiben (paralleler Punkt)
+git rev-parse origin/backup/appbuilder-entry-2026-12-05        # aktueller Rückfall; Hash und Baum im Tag
+git rev-parse 'snapshot/appbuilder-entry-2026-12-05^{commit}'   # derselbe Fixpunkt
 ```
 
 Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
@@ -412,6 +421,11 @@ bereits fest liegt und nicht verschoben werden durfte. Suiten auf diesem exakten
 als eigener Commit auf `main` weiter; der Punkt bleibt auf `f5a81fe` stehen.
 Einzelheiten: `VERLAUF-PIVOT.md` Abschnitt 19.
 
+⚠ **Der folgende siebte-Check-Text war beim Push teilweise falsch und wird durch §7b.1
+korrigiert:** das Datumspaar vom 05.12. war bei der Anlage bereits vorhanden und ist **kein**
+zusammengehöriges Paar auf dem neuen `main`. Maßgeblich für den Rückfall ist
+`backup/appbuilder-entry-2026-12-05`.
+
 Siebter Check am **2026-12-05**, wieder direkt gegen den Remote: alle sechs geführten Punkte
 und die zwei zusätzlichen Gleichwert-Kopien vom 04.12. unverändert. `main` war seit `f5a81fe`
 zwei reine Doku-Commits weitergelaufen (`b7d0c09`, `5c62e35`; geändert ausschließlich
@@ -452,12 +466,12 @@ git rev-parse 'origin/backup/main-f5a81fe^{tree}'               # muss 9ad7999c�
 
 ```bash
 git fetch origin --tags
-git checkout -B restore origin/backup/pre-ai-studio-2026-12-05  # exakte Kopie des gesicherten main
+git checkout -B restore origin/backup/appbuilder-entry-2026-12-05  # exakte Kopie des gesicherten main
 # bewusst: überschreibt App-Builder-Arbeit auf main. Vorher deren Stand als neuen Branch pushen.
 git branch -f main restore && git push --force-with-lease origin main   # main zurückholen
 # Vergleich, was der App Builder seitdem geändert hat:
-git diff --stat origin/backup/pre-ai-studio-2026-12-05 main
-git log --oneline  origin/backup/pre-ai-studio-2026-12-05..main
+git diff --stat origin/backup/appbuilder-entry-2026-12-05 main
+git log --oneline  origin/backup/appbuilder-entry-2026-12-05..main
 ```
 
 Die beiden älteren Tags tragen die Suite-Zahlen und die offenen Defekte in ihrer Nachricht:
@@ -468,9 +482,10 @@ Der fünfte Tag vom 04.12. hält Fest-Regel und alle vier Vorgängerpunkte fest;
 Commit- und Baum-Identität mit dem damaligen `main` ist oben im Nachtrag protokolliert.
 Der Tag `snapshot/main-f5a81fe` sichert den sechsten Punkt (Commit `f5a81fe`)
 und verweist auf die Fest-Regel; seine Anlage ist im zweiten 04.12.-Nachtrag geführt.
-Der siebte Tag `snapshot/pre-ai-studio-2026-12-05` trägt Commit- und Baum-Hash seines
-Punkts, den Prüfbefund und die Fest-Regel; er ist der aktuelle Rückfall.
-Seit `2db5581` ist nur Doku dazugekommen, kein Spielcode.
+Der Tag `snapshot/pre-ai-studio-2026-12-05` ist ein paralleler Punkt auf `5c62e35`; sein
+gleichnamiger Branch liegt seit dem siebten Check anders (§7b.1). Der aktuelle Rückfall ist
+`snapshot/appbuilder-entry-2026-12-05` + gleichnamiger Branch; dessen Tag trägt Commit-,
+Baum-Hash und Prüfbefund. Seit `2db5581` ist nur Doku dazugekommen, kein Spielcode.
 
 ⚠ **Der Sicherungspunkt schützt nur GitHub-seitig.** Der lokale Arbeitsbaum hat seinen `.git`-Ordner
 in diesem Projekt schon mehrmals verloren (`02_rope.js`-Geschichte, 2026-10; am 2026-12-02,
@@ -489,6 +504,57 @@ ist — `git status -sb` muss `main...origin/main` ohne `ahead` zeigen.
 Der dritte Branch ist die einzige Stelle, an der noch Code liegt, den `main` nicht hat. Wer an
 P1/P2 (Winding, `_lenOff`) weiterarbeitet, sollte zuerst gegen `62f9824` prüfen, ob das Rad dort
 schon steht — `grapple/tools/probe_pivot.js` existiert **nur** auf diesem Branch.
+
+### 7b.1 Korrektur beim siebten Check — parallele Refs und ein versehentlicher Fast-Forward
+
+**Was passiert ist (belegt, nicht rekonstruiert).** Die erste Bestandsaufnahme am 05.12.
+(GitHub-API über Branches und Tags) kannte die Namen `backup/pre-ai-studio-2026-12-05` und
+`backup/main-5c62e35` noch nicht. Während dieses Checks erschienen sie auf GitHub, jeweils
+mit Tag-Ziel `5c62e35`; als Tagger auftreten `Arena Agent <agent@arena.ai>` und die
+repo-lokale Identität. Daraus wird **nicht** auf eine bestimmte andere Sitzung geschlossen —
+belegt ist das Auftauchen der Refs während des Checks.
+
+Beim Push des neuen Branch wurde gemeldet:
+
+```
+5c62e35..71e348c  backup/pre-ai-studio-2026-12-05 -> backup/pre-ai-studio-2026-12-05
+```
+
+Das ist ein **Fast-Forward auf einen bereits bestehenden Sicherungs-Branch**, kein neues
+Anlegen. Der anschließende Versuch, den Tag anzulegen, scheiterte mit
+`fatal: tag 'snapshot/pre-ai-studio-2026-12-05' already exists`; dadurch wurde die
+Parallelanlage sichtbar. **Fehler dieses Agenten:** vor dem Push war nur gegen die acht
+bekannten Punkte geprüft, nicht gegen *alle* `refs/heads/backup/*`. Ein Push ohne `-f`
+kann einen Sicherungs-Ref trotzdem weiterschieben; die Fest-Regel gilt auch dafür.
+
+**Nicht zurückgebogen.** Den Branch auf `5c62e35` zurückzuzwingen wäre ein Force-Push auf
+eine Sicherung — genau das Verbotene. Stattdessen:
+
+- `backup/pre-ai-studio-2026-12-05` bleibt jetzt auf `71e348c` liegen (Doku-Commit des
+  siebten Checks), `snapshot/pre-ai-studio-2026-12-05` bleibt unverändert auf `5c62e35`.
+  Beide bleiben fest; sie bilden **kein Paar** und dürfen nicht gemeinsam als „der Stand
+  vom 05.12.“ verwendet werden.
+- Der ältere Stand `5c62e35` ist nicht ungesichert: er liegt unverändert als
+  `backup/main-5c62e35` + `snapshot/main-5c62e35` und als Ziel des Tages-Tags.
+- Neuer, eindeutiger Rückfall **neben** allen alten Punkten:
+  `backup/appbuilder-entry-2026-12-05` + `snapshot/appbuilder-entry-2026-12-05`, beide auf
+  dem `main`-Commit, der diese Korrektur enthält. Angelegt erst nach dem Push dieser Doku;
+  Commit-Hash, Baum-Hash und Prüfbefund stehen in der Botschaft des annotierten Tags.
+
+**Regel für jeden weiteren Sicherungspunkt (verschärft):**
+
+1. Unmittelbar vor der Anlage `git ls-remote origin` lesen und **alle**
+   `refs/heads/backup/*` und `refs/tags/snapshot/*` mit einem vorher gespeicherten Snapshot
+   vergleichen — nicht nur mit den eigenen, bekannten Punkten.
+2. Namen auf Existenz prüfen. Bei Kollision einen neuen eindeutigen Namen nehmen, niemals
+   einen bestehenden Ref aktualisieren.
+3. Push-Auswertung lesen: `* [new branch]` / `* [new tag]` ist eine Anlage. Ein Bereich wie
+   `alt..neu` ist eine **Verschiebung** und bricht die Fest-Regel — abbrechen und melden.
+4. Nach der Anlage Branch, Tag-Ziel und `main` zurücklesen, Bäume vergleichen;
+   Abweichungen dokumentieren statt schönrechnen.
+
+Suiten und Spielcode unverändert (`grapple/src` und `grapple/tools` baumgleich zu `5c62e35`);
+diese Korrektur ist reine Doku. Ablauf und Messdetails: `VERLAUF-PIVOT.md` §20b.
 
 ---
 

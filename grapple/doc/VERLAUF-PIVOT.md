@@ -1117,6 +1117,11 @@ Sicherungspunkt selbst bleibt unverrückt auf `f5a81fe` stehen.
 
 ## 20. Nachtrag 2026-12-05 — Backup-Frage erneut geprüft, siebter Punkt als exakte Kopie des dokumentierten `main`
 
+> ⚠ **Teil dieses Abschnitts war beim Push falsch.** Das Datumspaar `backup/pre-ai-studio-2026-12-05`
+> + `snapshot/pre-ai-studio-2026-12-05` war bei der Anlage bereits vorhanden, wurde teilweise
+> weitergeschoben und bildet kein Paar auf dem neuen `main`. Der Text darunter bleibt als
+> Original stehen; **maßgeblich ist die Korrektur in §20b** und `HANDOFF.md` §7b.1.
+
 Wieder dieselbe Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, also ein
 Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden wird?“
 
@@ -1184,7 +1189,70 @@ zurückgestellte Arbeit; dieser Nachtrag ändert keinen Spielcode.
 
 ---
 
-*Stand: 2026-12-05. Siebter Sicherungspunkt: `backup/pre-ai-studio-2026-12-05` + Tag
-`snapshot/pre-ai-studio-2026-12-05`, angelegt auf dem `main`-Commit dieses Nachtrags;
-Commit/Baum/Prüfbefund im Tag. Die älteren Punkte `f5a81fe`, `b415dc2`, `1a6b8ce`, `cb845c5`,
-`2db5581` und `8476696` unverändert. Details: `HANDOFF.md` §7b und Abschnitt 20.*
+## 20b. Korrektur zu Abschnitt 20 — parallele Sicherungs-Refs und ein eigener Fehler
+
+**Ausgangspunkt:** Abschnitt 20 wurde als Commit `71e348c` auf `main` gepusht und beschrieb
+`backup/pre-ai-studio-2026-12-05` + `snapshot/pre-ai-studio-2026-12-05` als neu angelegtes Paar
+auf genau diesem Commit. **Das war nicht richtig.**
+
+**Beleg der Parallelanlage.** Die erste Bestandsaufnahme dieses Checks (GitHub-API, Liste der
+Branches und Tags) enthält beide Namen nicht. Später zeigt `git ls-remote origin`:
+
+| Ref | Ziel | Anmerkung |
+|---|---|---|
+| `refs/heads/backup/main-5c62e35` | `5c62e35` | während des Checks erschienen, hier nicht angefasst |
+| `refs/tags/snapshot/main-5c62e35` | `5c62e35` | Tagger `Arena Agent <agent@arena.ai>`, 2026-12-05 13:01:11 UTC |
+| `refs/heads/backup/pre-ai-studio-2026-12-05` | `71e348c` | **von diesem Agenten per Fast-Forward weitergeschoben** |
+| `refs/tags/snapshot/pre-ai-studio-2026-12-05` | `5c62e35` | Tagger `lamachen <165836303+lamachen@users.noreply.github.com>`, 2026-12-05 13:00:26 UTC; hier **nicht** verändert |
+
+Welche Sitzung oder Person die parallelen Refs angelegt hat, ist nicht belegt und wird hier
+nicht behauptet. Belegt ist nur, dass sie zwischen Bestandsaufnahme und Anlage vorhanden waren.
+
+**Der eigene Fehler.** Beim Push erschien statt `* [new branch]` die Zeile
+
+```
+5c62e35..71e348c  backup/pre-ai-studio-2026-12-05 -> backup/pre-ai-studio-2026-12-05
+```
+
+also ein Fast-Forward auf einen bestehenden Sicherungs-Branch. Direkt danach scheiterte
+`git tag -a snapshot/pre-ai-studio-2026-12-05` mit `fatal: tag … already exists`. Die
+Vorab-Prüfung hatte nur die acht **bekannten** Punkte mit ihren festgehaltenen Hashs
+verglichen, nicht die **vollständige** Liste der Backup-Refs. Ein Push ohne `--force` ist
+kein Freibrief: auch ein Fast-Forward verschiebt einen Sicherungszeiger und widerspricht der
+Fest-Regel aus `HANDOFF.md` §7b.
+
+**Behandlung, ohne eine Sicherung zurückzubiegen:**
+
+1. Kein Force-Push, kein `branch -f`, kein `tag -f`, kein History-Rewrite. Insbesondere wird
+   der weitergeschobene Branch **nicht** gewaltsam auf `5c62e35` zurückgesetzt.
+2. `backup/pre-ai-studio-2026-12-05` bleibt auf `71e348c` liegen, der gleichnamige Tag bleibt
+   auf `5c62e35`. Beide sind fest; sie gehören **nicht** als Paar zusammen. Das steht jetzt
+   ausdrücklich in `HANDOFF.md` §7b.
+3. `5c62e35` ist weiterhin mehrfach fest gesichert: `backup/main-5c62e35` +
+   `snapshot/main-5c62e35`, dazu das Ziel des Tages-Tags. Es ist nichts verloren.
+4. Neuer eindeutiger Rückfall **neben** allen vorhandenen Punkten:
+   `backup/appbuilder-entry-2026-12-05` + `snapshot/appbuilder-entry-2026-12-05`.
+   Diese Korrektur wird zuerst als Doku-Commit auf `main` gepusht; erst danach werden
+   Branch und Tag auf das dann aktuelle `main` gesetzt. Commit-Hash, Baum-Hash, das leere
+   Diff gegen `main` und der Befund zu allen älteren Refs stehen in der Botschaft des
+   annotierten Tags (`git tag -l -n40 snapshot/appbuilder-entry-2026-12-05`).
+
+**Verschärfte Regel für weitere Punkte** (vollständig in `HANDOFF.md` §7b.1):
+unmittelbar vor der Anlage alle Backup-Refs per `ls-remote` snapshoten; Namen auf Existenz
+prüfen; die Push-Auswertung lesen — `alt..neu` bedeutet Verschiebung, nicht Anlage;
+danach Branch, Tag-Ziel und `main` samt Bäumen zurücklesen. Das ist dieselbe Lehre wie bei
+den Editierankern in Abschnitt 2, Arbeitsfalle 2: eine Prüfung gegen die eigene Liste ist
+keine Prüfung gegen den tatsächlichen Zustand.
+
+**Unverändert:** Spielcode, Solver, Schalter, Levels, Tests. `grapple/src` und `grapple/tools`
+sind baumgleich zu `5c62e35`, auf dem die Suiten gemessen wurden (213/0/4 XFAIL, 9/0/4 XFAIL,
+Replay sauber, Browser bestanden, 29 Slider + 6 Schalter, Edgecross 31/31; Build 350.3 KB /
+361.243 Bytes). Auch diese Korrektur ändert ausschließlich Dokumentation.
+
+---
+
+*Stand: 2026-12-05. Aktueller Rückfall: `backup/appbuilder-entry-2026-12-05` + Tag
+`snapshot/appbuilder-entry-2026-12-05`, angelegt auf dem `main`-Commit dieser Korrektur;
+Commit/Baum/Prüfbefund im Tag. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
+und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) ist **kein** zusammengehöriger
+Punkt — siehe §20b. Ältere Punkte unverändert. Details: `HANDOFF.md` §7b/§7b.1, Abschnitte 20/20b.*
