@@ -592,6 +592,8 @@ Verbindung ist kein Code geändert“ gilt also weiterhin.
 `https://lamachen.github.io/Grapple/grapple/index.html` liefert HTTP 200 mit 361.243 Bytes —
 Größenidentisch zum lokalen Build, die Seite ist also in Ordnung.
 
+**Achtung, Inhalt statt Zeiger verglichen:** `main` und der Rückfall fassen beide 41 versionierte Dateien — davon ist aber nur die **Wurzel-**`index.html` (1082 Bytes, ein Verweis) verfolgt. Die spielbare `grapple/index.html` (361.243 Bytes) entsteht erst durch `tools/build.py` und wird von `.gitignore` zurückgehalten; der Pages-Workflow baut sie bei jedem Push. Wer den gesicherten Stand als Klon oder ZIP weiterreicht — etwa an einen App Builder, der keinen Bauschritt ausführt — bekommt also 40 Dateien ohne lauffähige Seite. Vor der Übergabe erst bauen: `python3 grapple/tools/build.py`.
+
 **Neuer Fund zur `.git`-Falle:** `/home/user` ist ein Symlink auf `/home/node/workspace`. Es gibt
 nur einen echten Arbeitspfad — der scheinbar zweite ist derselbe (Nachweis: `ls -ld /home/user`).
 Der `.git`-Ordner fehlte beim achten Einstieg erneut; Dateien blieben erhalten. Zwei weitere
