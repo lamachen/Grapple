@@ -1256,3 +1256,59 @@ Replay sauber, Browser bestanden, 29 Slider + 6 Schalter, Edgecross 31/31; Build
 Commit/Baum/Prüfbefund im Tag. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
 und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) ist **kein** zusammengehöriger
 Punkt — siehe §20b. Ältere Punkte unverändert. Details: `HANDOFF.md` §7b/§7b.1, Abschnitte 20/20b.*
+
+---
+
+## 21. Nachtrag 2026-12-16 — achter Check: der Rückfall hält, kein neuer Punkt
+
+**Frage zum Einstieg** war wieder dieselbe: „Gibt es einen exakten Sicherungs-Branch von `main`,
+bevor `main` mit dem App Builder verbunden wird?“ Dieses Mal war die Antwort nicht „nein, ich lege
+einen an“, sondern **„ja, er ist da und gültig“** — und zwar deshalb, weil zwischen Frage und
+Prüfung ein zweiter Prozess am Remote gearbeitet hatte (siebter Check, §20).
+
+**Wie die Messung gelaufen ist.** `.git` fehlte beim Einstieg; nach dem Neuklon war die
+Fernlage gegenüber dem Zustand, den ich in derselben Nachricht gemessen hatte, völlig verändert:
+vorher nur `main`, `feature/pivot-solver`, `fix/anchor-follow-and-raycast` und `wip/*` — jetzt
+`main = 848e4fc` dazu zwölf `backup/*`-Branches und zehn `snapshot/*`-Tags. Diese Refs sind **nicht**
+von dieser Sitzung angelegt. Belegt ist das Auftreten zwischen zwei eigenen `ls-remote`-Aufrufen;
+wer sie geschrieben hat, wird hier nicht behauptet.
+
+**Daraus folgt für diese Sitzung:** kein neuer Sicherungspunkt. Die Fest-Regel in `HANDOFF.md` §7b
+verbietet es, Bestehendes zu verschieben, und der bestehende Rückfall
+`backup/appbuilder-entry-2026-12-05` + `snapshot/appbuilder-entry-2026-12-05` liegt auf genau dem
+Commit, auf dem auch `main` liegt — alle drei Refs Baum `9c92f570…`, `git diff --stat` leer. Ein
+zweiter Zeiger auf denselben Commit wäre kein zusätzlicher Rückweg, nur ein zweiter Namen.
+
+**Prüfergebnis in Kurzform** (Einzelwerte in `HANDOFF.md` §7b.2):
+
+- elf ältere Punkte per `ls-remote` zurückgelesen, keiner verschoben;
+- `git diff --name-only 8476696 main` = nur die drei Doku-Dateien, kein Code, kein Tool;
+- Suiten auf dem aktuellen `main`: 213/0/4 XFAIL, 9/0/4 XFAIL, Replay sauber, Edgecross 31/0,
+  Panel 29 Slider + 6 Schalter, Build 350.3 KB;
+- Pages liefert HTTP 200 mit 361.243 Bytes, größenidentisch zum lokalen Build.
+
+**Was mit den unbeabsichtigt verworfenen Doku-Änderungen passierte.** Beim `.git`-Verlust blieb ein
+Arbeitsbaum mit drei modifizierten Doku-Dateien zurück; der Remote entwarf zu derselben Zeit
+dieselben Dateien, aber weiter (952 → 1258 Zeilen in `VERLAUF-PIVOT.md`). Der alte Baum ist eine
+Vorform von `8476696`, enthält also nichts, was `main` nicht schon hätte. Er wurde liegen gelassen
+und nur die Git-Ordner als Zweitklon behalten, statt ihn zu löschen — ein zweiter Klon überlebt
+den nächsten `.git`-Verlust, eine gemischte Arbeitskopie nicht.
+
+**Fund zur Arbeitsfalle 3:** `/home/user` ist ein Symlink auf `/home/node/workspace`. Es gibt nur
+einen echten Arbeitspfad; die Verwirrung um zwei Pfade war Schein. Der `.git`-Ordner verschwand in
+dieser Folge dreimal zwischen zwei Nachrichten, die Dateien blieben immer erhalten. Regel bleibt:
+nach jedem Commit sofort pushen und vor jeder Git-Handlung `git rev-parse --is-inside-work-tree`
+prüfen (Arbeitsfalle 3 in Abschnitt 2).
+
+**Unverändert:** Spielcode, Solver, Schalter, Levels, Tests, Seitenlage. Diese Ergänzung ist
+ausschließlich Doku.
+
+---
+
+*Stand: 2026-12-16. Aktueller Rückfall: `backup/appbuilder-entry-2026-12-05` + Tag
+`snapshot/appbuilder-entry-2026-12-05`, beide auf `main = 848e4fc`, Baum `9c92f570…` — also eine
+exakte Kopie von `main`. Beim achten Check am 16.12. unverändert festgestellt; kein Punkt verschoben,
+kein neuer angelegt. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
+und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) ist **kein** zusammengehöriger
+Punkt — siehe §20b. Ältere Punkte unverändert. Details: `HANDOFF.md` §7b/§7b.1/§7b.2,
+Abschnitte 20/20b/21.*

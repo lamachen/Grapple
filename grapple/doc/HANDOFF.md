@@ -556,6 +556,47 @@ eine Sicherung — genau das Verbotene. Stattdessen:
 Suiten und Spielcode unverändert (`grapple/src` und `grapple/tools` baumgleich zu `5c62e35`);
 diese Korrektur ist reine Doku. Ablauf und Messdetails: `VERLAUF-PIVOT.md` §20b.
 
+### 7b.2 Achter Check am 2026-12-16 — der Rückfall ist unverändert eine exakte Kopie von `main`
+
+**Frage zum Einstieg** (wie am 02., 03., 04. und 05.12.): existiert eine exakte Kopie von `main`,
+bevor bzw. nachdem `main` mit dem AI Studio App Builder verbunden ist? **Antwort: ja.** Es wird
+deshalb **kein** neuer Punkt angelegt — die Fest-Regel aus §7b gilt, und der bestehende Punkt ist
+noch gültig. Gemessen wurde gegen den Remote (`git ls-remote`), nicht gegen diesen Text.
+
+| Größe | Gemessen am 2026-12-16 |
+|---|---|
+| `refs/heads/main` | `848e4fcdc0e7db866fb512481c7cb4e6b521ab4c` |
+| `refs/heads/backup/appbuilder-entry-2026-12-05` | derselbe Commit |
+| Ziel von `refs/tags/snapshot/appbuilder-entry-2026-12-05` | derselbe Commit |
+| Baum aller drei Refs | `9c92f5703453d9e901d20d8c2302f9abe8f9a7c9` (dreiseitig gleich) |
+| `git diff --stat main backup/appbuilder-entry-2026-12-05` | leer |
+| Stand des Zweigs seit dem siebten Check | unverändert, `main` ist nicht weitergelaufen |
+
+**Alle älteren Punkte unverändert**, Baumvergleich gegen die in §7b protokollierten Werte:
+`pre-ai-studio-2026-12-02` → `0a5962d6…`, `pre-ai-studio-2026-12-03` → `994b01a6…`,
+`pre-ai-studio-2026-12-04` → `2f71052f…`, `main-f5a81fe` → `9ad7999c…`; dazu die vier restlichen
+Branches und zehn Sicherungs-Tags per `ls-remote` zurückgelesen. Keine Verschiebung, kein
+`branch -f`, kein `tag -f`, kein Force-Push — auch nicht an diesem oder einem anderen Punkt.
+Das schiefe Paar vom 05.12. (`backup/pre-ai-studio-2026-12-05` = `71e348c`,
+`snapshot/pre-ai-studio-2026-12-05` = `5c62e35`) bleibt so liegen, wie §7b.1 es festhält.
+
+**Spielcode unverändert.** `git diff --name-only 8476696 main` liefert ausschließlich
+`grapple/doc/HANDOFF.md`, `grapple/doc/MELDUNGEN.md`, `grapple/doc/VERLAUF-PIVOT.md`; die elf
+Commits seit `8476696` sind reine Doku. `grapple/src`, `grapple/tools` und das verfolgte
+Wurzel-`index.html` (1082 Bytes) sind baumgleich zu `8476696`. Die Antwort „seit der ersten
+Verbindung ist kein Code geändert“ gilt also weiterhin.
+
+**Suiten auf dem aktuellen `main`** (Arbeitsbaum = `848e4fc`, `git status` leer): `test_sim`
+213 bestanden / 0 / 4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL, `test_replay` sauber,
+`test_edgecross` 31 / 0, `check_panel` 29 Slider + 6 Schalter; `tools/build.py` → 350.3 KB.
+`https://lamachen.github.io/Grapple/grapple/index.html` liefert HTTP 200 mit 361.243 Bytes —
+Größenidentisch zum lokalen Build, die Seite ist also in Ordnung.
+
+**Neuer Fund zur `.git`-Falle:** `/home/user` ist ein Symlink auf `/home/node/workspace`. Es gibt
+nur einen echten Arbeitspfad — der scheinbar zweite ist derselbe. Der `.git`-Ordner verschwand
+beim achten Einstieg erneut (zum dritten Mal in dieser Folge), diesmal zwischen zwei Nachrichten;
+Dateien blieben erhalten. Anlage und Ablauf: `VERLAUF-PIVOT.md` §21.
+
 ---
 
 ## 8. Offene Fragen an den Projekteigner
