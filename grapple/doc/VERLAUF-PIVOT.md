@@ -1300,15 +1300,44 @@ dieser Folge dreimal zwischen zwei Nachrichten, die Dateien blieben immer erhalt
 nach jedem Commit sofort pushen und vor jeder Git-Handlung `git rev-parse --is-inside-work-tree`
 prüfen (Arbeitsfalle 3 in Abschnitt 2).
 
-**Unverändert:** Spielcode, Solver, Schalter, Levels, Tests, Seitenlage. Diese Ergänzung ist
-ausschließlich Doku.
+## 21b. Korrektur zu Abschnitt 21 — zwei Aussagen dieser Sitzung, die nicht hielten
+
+Abschnitt 21 enthielt beim ersten Push (`bf35672`) zwei Behauptungen, die einer Nachprüfung nicht
+standgehalten haben. Beide waren ein **Schluss aus dem eigenen Vorgehen**, keine Messung — dieselbe
+Falle, die Abschnitt 2, Arbeitsfalle 1 für den Solver beschreibt, hier in eigener Sache wiederholt.
+
+1. **„Der Zweitklon liegt unter `proj_alt`.“** Zum Zeitpunkt des Textes lag dort kein
+   `.git`-Ordner (`test -d proj_alt/.git` → nein), und im anderen Baum lag kein verschachtelter
+   Klon (`ls -d proj/proj_new` → nicht vorhanden). Richtig ist: das Umhängen der Arbeitsbäume hat
+   hier keinen zweiten Klon ergeben. Der Zweitklon wurde **nach** diesem Befund absichtlich
+   angelegt und liegt jetzt tatsächlich unter `proj_alt` (`.git` 1,5 MB, Stand `bf35672`). Der
+   ungeprüfte Arbeitsbaum von früher heißt `proj_alt_alte_arbeitskopie` und ist **nicht** die
+   aktuelle Arbeitskopie.
+
+2. **„`.git` verschwand zum dritten Mal in dieser Folge.“** Belegt sind für diese Folge zwei
+   Beobachtungen: `fatal: not a git repository` beim ersten Git-Zugriff des achten Einstiegs, und
+   der Push-Fehler kurz darauf aus einem ganz anderen Grund (fehlende Zugangsdaten, nicht
+   fehlendes `.git`). Die Zahl „drei“ war Erinnerung, nicht Messung. Zeitstempel der Nachprüfung:
+   `proj/.git` angelegt um 11:48:37 UTC (Reflog-Eintrag `clone`), beide Arbeitsbäume bei 11:42:50
+   UTC. Die Umgebung war also vor diesem Check neu aufgebaut worden, und **danach** fehlte `.git`
+   beim ersten Zugriff. Warum es beim achten Einstieg fehlte und am selben Pfad wieder da war, ist
+   nicht aufgeklärt; behauptet wird hier nichts über die Ursache.
+
+**Was davon unberührt gilt:** `main` = `bf35672`, also ein reiner Doku-Commit nach dem Rückfall;
+`backup/appbuilder-entry-2026-12-05` und `snapshot/appbuilder-entry-2026-12-05` unverändert auf
+`848e4fc`; zum Checkzeitpunkt alle drei Bäume (`main`, Branch, Tag-Ziel) gleich `9c92f570…`,
+`git diff --stat` leer, kein Punkt verschoben, kein Force-Push. Dass `main` und Rückfall nach dem
+Push auseinanderlaufen (`git rev-list --left-right --count` = `0 1`, nur zwei Doku-Dateien) ist der
+erwartete Beweis der Fest-Regel, kein Fehler.
 
 ---
 
 *Stand: 2026-12-16. Aktueller Rückfall: `backup/appbuilder-entry-2026-12-05` + Tag
 `snapshot/appbuilder-entry-2026-12-05`, beide auf `main = 848e4fc`, Baum `9c92f570…` — also eine
 exakte Kopie von `main`. Beim achten Check am 16.12. unverändert festgestellt; kein Punkt verschoben,
-kein neuer angelegt. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
+kein neuer angelegt. Der Rückfall bleibt auch fest, nachdem `main` mit dem Doku-Commit dieses
+Checks weiterläuft — das ist kein Dokumentationsfehler, sondern die Fest-Regel. Zwei
+Erstfassungen dieses Textes waren falsch und sind in §21b berichtigt. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
 und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) ist **kein** zusammengehöriger
 Punkt — siehe §20b. Ältere Punkte unverändert. Details: `HANDOFF.md` §7b/§7b.1/§7b.2,
-Abschnitte 20/20b/21.*
+Abschnitte 20/20b/21/21b.*

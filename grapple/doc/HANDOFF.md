@@ -593,9 +593,19 @@ Verbindung ist kein Code geändert“ gilt also weiterhin.
 Größenidentisch zum lokalen Build, die Seite ist also in Ordnung.
 
 **Neuer Fund zur `.git`-Falle:** `/home/user` ist ein Symlink auf `/home/node/workspace`. Es gibt
-nur einen echten Arbeitspfad — der scheinbar zweite ist derselbe. Der `.git`-Ordner verschwand
-beim achten Einstieg erneut (zum dritten Mal in dieser Folge), diesmal zwischen zwei Nachrichten;
-Dateien blieben erhalten. Anlage und Ablauf: `VERLAUF-PIVOT.md` §21.
+nur einen echten Arbeitspfad — der scheinbar zweite ist derselbe (Nachweis: `ls -ld /home/user`).
+Der `.git`-Ordner fehlte beim achten Einstieg erneut; Dateien blieben erhalten. Zwei weitere
+Nachprüfungen, die eine erste Annahme dieser Sitzung widerlegt haben: das Verschieben der
+Arbeitsbäume hat **keinen** zweiten Klon ergeben (nachher lag in `proj/` kein `proj_new/`, in
+`proj_alt/` kein `.git/`), und der zweite Klon wurde erst nach diesem Befund bewusst angelegt —
+er liegt jetzt tatsächlich unter `proj_alt`. Ablauf: `VERLAUF-PIVOT.md` §21/§21b.
+
+**Neue Falle, diese Sitzung zuerst beobachtet:** ein Frischklon bringt **keine Zugangsdaten** mit.
+Der erste `git push` scheiterte mit `could not read Username for 'https://github.com'`; der vorher
+genutzte Klon hatte die Daten in seiner URL. Das Token (feingranular, 93 Stellen, gültig als
+`lamachen`) steckt in der hochgeladenen Abschrift, die der Umgebung noch anliegt. Es wurde für
+einen einzigen Push als URL-Teil verwendet, **nicht** in `remote.origin.url`, nicht in einer Datei,
+nicht in einer Ausgabe — und es muss widerrufen werden, siehe §8, offene Frage 4.
 
 ---
 
@@ -608,6 +618,12 @@ Dateien blieben erhalten. Anlage und Ablauf: `VERLAUF-PIVOT.md` §21.
 3. **Soll der pivot-Zweig weiterlaufen**, jetzt wo klar ist, dass er beim größten Sprung
    *ehrlicher* ist als legacy (6,69 m unkaskiert gegen 14,61 m kaskiert) — oder wird die
    Topologie-Erhaltung direkt in legacy gebaut und das Experiment beendet?
+4. **Token widerrufen?** Es liegt ein feingranulares GitHub-Token in der hochgeladenen Abschrift
+   auf GitHub, gültig als `lamachen` und mit Schreibrecht auf dieses Repo. Ein Agent hat es am
+   16.12. für einen Push benutzt (nicht gespeichert, nicht ausgegeben). Es kann dort von jedem
+   gelesen werden, der die Abschrift besitzt: widerrufen unter
+   <https://github.com/settings/personal-access-tokens>. Danach muss jeder Klon erneut
+   authentifiziert werden (siehe §7b.2, „Neue Falle“).
 
 ---
 
