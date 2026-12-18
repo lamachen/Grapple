@@ -1332,12 +1332,59 @@ erwartete Beweis der Fest-Regel, kein Fehler.
 
 ---
 
-*Stand: 2026-12-16. Aktueller Rückfall: `backup/appbuilder-entry-2026-12-05` + Tag
-`snapshot/appbuilder-entry-2026-12-05`, beide auf `main = 848e4fc`, Baum `9c92f570…` — also eine
-exakte Kopie von `main`. Beim achten Check am 16.12. unverändert festgestellt; kein Punkt verschoben,
-kein neuer angelegt. Der Rückfall bleibt auch fest, nachdem `main` mit dem Doku-Commit dieses
-Checks weiterläuft — das ist kein Dokumentationsfehler, sondern die Fest-Regel. Zwei
-Erstfassungen dieses Textes waren falsch und sind in §21b berichtigt. ⚠ Das Paar `backup/pre-ai-studio-2026-12-05` (Branch `71e348c`)
-und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) ist **kein** zusammengehöriger
-Punkt — siehe §20b. Ältere Punkte unverändert. Details: `HANDOFF.md` §7b/§7b.1/§7b.2,
-Abschnitte 20/20b/21/21b.*
+## 22. Nachtrag 2026-12-18 — neunter Check: exakte Kopie gefunden, neuer Rückfall daneben
+
+Wieder dieselbe Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, also ein
+Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden wird?“
+
+**Ja.** Beim Lesen der Remote-Refs lag bereits ein Punkt auf dem aktuellen `main`, der in
+diesem Dokument noch nicht geführt war:
+
+| Ref | Commit | Baum |
+|---|---|---|
+| `refs/heads/main` bei Prüfbeginn | `3d2b698270105438ca0bcc14cb4a6f9fcb4ddd5c` | `8925dd1e90ba78c197ac4776e2e2e407380003ce` |
+| `refs/heads/backup/pre-ai-studio-2026-12-17` | derselbe Commit | derselbe Baum |
+| `refs/heads/backup/appbuilder-entry-2026-12-05` (der bisher geführte Rückfall) | `848e4fcdc0e7db866fb512481c7cb4e6b521ab4c` | älterer Baum `9c92f570…` |
+| `refs/tags/snapshot/pre-ai-studio-2026-12-17` | **existiert nicht** | — |
+
+`git diff --exit-code main origin/backup/pre-ai-studio-2026-12-17` ist leer; beide
+Baum-Hashes sind identisch. Der Abstand vom geführten Rückfall zum damaligen `main` sind genau
+zwei reine Doku-Commits (`bf35672`, `3d2b698`). Seit `8476696` sind es nur Doku-Änderungen an
+`HANDOFF.md`, `MELDUNGEN.md`, `VERLAUF-PIVOT.md` — kein `src/`, kein `tools/`, kein Schalter.
+
+**Aus dem Namen oder Auftauchen des Branch wird nichts über seine Herkunft geschlossen.**
+Belegt ist nur: Er existiert beim Check, zeigt auf diesen Commit, hat keinen Tag, und wurde
+beim neunten Check nicht angefasst.
+
+**Deshalb wird der Rückfall-Zeiger nachgezogen, nicht eine alte Sicherung verschoben.**
+Reihenfolge: (1) Doku dieses Checks auf `main` pushen, (2) sofort danach
+`backup/pre-ai-studio-2026-12-18` + `snapshot/pre-ai-studio-2026-12-18` auf dem dann aktuellen
+`main` als **neue** Refs anlegen, (3) Bestand vorher und Zeiger/Bäume nachher gegenlesen.
+Commit und Baum stehen in der Botschaft des annotierten Tags. Alle älteren Punkte, auch das
+schiefe Paar vom 05.12. und der Branch vom 17.12., bleiben unverändert liegen.
+
+**Suite auf dem geprüften Stand (vor dem Doku-Commit):** `test_sim` 213 / 0 / 4 XFAIL,
+`test_wrap` 9 / 0 / 4 XFAIL, `test_replay` deterministisch (Fingerabdruck `e9c0dc455620ef95`,
+632 Frames), `test_browser` bestanden, `check_panel` 29 Slider + 6 Schalter,
+`test_edgecross` 31 / 0. `python3 tools/build.py` → 350,3 KB.
+
+**Arbeitsfalle `.git`, erneut beobachtet:** beim ersten Git-Zugriff meldete der Arbeitsbaum
+`proj/` „not a git repository“. Ein Frischklon wurde angelegt und mit dem Arbeitsbaum
+verglichen: drei Doku-Dateien unterschieden sich, und zwar waren es die **älteren** Fassungen
+(Stand `19e0775`), zusätzlich das ignorierte, gebaute `grapple/index.html`. Git-Metadaten aus
+dem Klon zurückgehängt, die drei Doku-Dateien aus `origin/main` wiederhergestellt, Working
+Tree danach leer. Eine alte Fassung lag sicherheitshalber außerhalb des Repos unter
+`work/stale-docs-2026-12-18/`. Kein Spielcode und keine Testdatei war abweichend. Die Ursache
+des fehlenden `.git` wird hier nicht behauptet.
+
+---
+
+*Stand: 2026-12-18. Aktueller Rückfall: `backup/pre-ai-studio-2026-12-18` + Tag
+`snapshot/pre-ai-studio-2026-12-18`, beide auf dem `main`, der die Doku des neunten Checks
+enthält; Commit und Baum stehen in der Tag-Botschaft. Messbasis bei Prüfbeginn: `main` =
+`3d2b698`, exakte Kopie bereits als `backup/pre-ai-studio-2026-12-17` vorhanden (Branch ohne
+Tag). Ältere Punkte unverändert, keine Sicherung verschoben. Der Rückfall bleibt fest, auch
+wenn `main` danach weiterläuft — das ist die Fest-Regel, kein Dokumentationsfehler. Details:
+`HANDOFF.md` §7b/§7b.3 und Abschnitt 22. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und
+`snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) sind **kein** zusammengehöriger Punkt
+und bleiben so liegen, siehe §20b.*
