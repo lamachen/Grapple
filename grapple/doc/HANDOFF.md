@@ -5,7 +5,8 @@ Builder, eine frische Agent-Session, oder ein Mensch nach längerer Pause. Diese
 Einstieg. Sie ist kurz gehalten und verweist statt zu wiederholen.
 
 **Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-21 (zehnter
-Sicherungs-Check, §7b.4). `main` = `79e5e89`; seit dem neunten Check ist kein Commit hinzugekommen.
+Sicherungs-Check, §7b.4; zweite unabhängige Prüfung §7b.5). Der Rückfall `79e5e89` ist eine exakte
+Kopie des Spielcodes; `main` liegt nur um Doku-Commits davor (§7b.4, Nachtrag).
 Auf `main` liegen seit `8476696` nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
 **Ausgeliefert wird:** `wrapSolver: 'legacy'`. Der pivot-Modus ist ein Experiment hinter einem
 Schalter und nicht abgenommen.
@@ -739,6 +740,31 @@ Alle 13 Sicherungs-Branches und alle 24 Tag-Refs wurden vor und nach dem Push ve
 identisch, keine Verschiebung. Wer eine zeichengleiche Kopie auch des neuen `main` will, legt
 einen **neuen** Punkt neben den alten (z. B. `backup/pre-ai-studio-2026-12-21`) — Entscheidung
 des Projekteigners, nicht stillschweigend.
+
+### 7b.5 Zweite, unabhängige Prüfung am selben Tag (2026-12-21) — gleiches Ergebnis, keine Dopplung gepusht
+
+Am 21.12. beantworten **zwei Sitzungen** dieselbe Frage. Die erste hat §7b.4 und `VERLAUF` §23
+geschrieben und gepusht (`cb048d1`, `6c8f338`). Die zweite hat unabhängig gemessen und kam zum
+selben Befund: `main` = `79e5e89`, `backup/pre-ai-studio-2026-12-18` und Tag-Ziel derselbe Commit,
+Baum `833627df…`, `git diff --stat` leer, `git rev-list --left-right --count` = `0 0`; Suiten wie
+in §1, Build 350,3 KB, Live-Seite 361.243 Bytes mit derselben sha256 `eb5b298080e9b67b…`.
+
+**Ihr Doku-Entwurf wurde nicht gepusht.** Der Push wurde abgewiesen mit
+`! [rejected] main -> main (fetch first)` — `main` war inzwischen weitergelaufen. Kein
+Force-Push, keine Sicherung angefasst. Der Entwurf liegt außerhalb des Repos als
+`work/dropped-10th-check-2026-12-21.patch` (207 Zeilen); das ist Scratch, keine Repo-Arbeit, und
+geht bei einem `.git`-Verlust verloren. Hier steht nur, was der Entwurf an Neuem hatte:
+
+- Der Zusatz **„Version B"** in der Frage ist Nutzerwortlaut, keine Repo-Kennung. Eine A/B-Version
+  des App Builders ist im Repo nirgends vermerkt; hier wird nichts darüber behauptet.
+- Anderer Reparaturweg der `.git`-Falle: Git-Metadaten aus einem Frischklon in den **bestehenden**
+  Baum `proj/` zurückgehängt (`cp -a`), die drei veralteten Doku-Dateien aus `origin/main`
+  wiederhergestellt, Zweitklon gelöscht — statt den Klon zum neuen Arbeitspfad zu machen (§7b.4).
+
+**Regel für den nächsten Check:** erst `git fetch origin` und nachsehen, ob der Check von heute
+schon in §7b steht. Zwei Sitzungen am selben Tag erzeugen sonst Dopplungen im Doku-Bestand.
+
+---
 
 ## 8. Offene Fragen an den Projekteigner
 

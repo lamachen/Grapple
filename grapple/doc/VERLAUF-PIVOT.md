@@ -1444,6 +1444,21 @@ die acht XFAIL-Zeilen bleiben XFAIL; der Replay-Fingerabdruck wurde nicht neu ge
 
 ---
 
+## 23b. Zusatz zum zehnten Check — eine zweite Sitzung hat dasselbe gemessen
+
+Am selben Tag lief die Frage noch einmal in einer **zweiten, unabhängigen Sitzung**. Ergebnis
+identisch: Rückfall `backup/pre-ai-studio-2026-12-18` = Tag-Ziel = `main` = `79e5e89`, Baum
+`833627df…`, `diff` leer, `rev-list --left-right --count` = `0 0`, Suiten und Live-Seite wie in
+Abschnitt 23. Ihr eigener Doku-Entwurf wurde **nicht** gepusht (Push abgewiesen:
+`! [rejected] … fetch first`, weil `cb048d1` und `6c8f338` schon auf `main` lagen); er liegt als
+Scratch-Patch außerhalb des Repos. Kein Force-Push, keine Sicherung verschoben.
+
+Neu und deshalb festgehalten: der Zusatz „Version B" ist Nutzerwortlaut, keine Repo-Kennung; und
+der Reparaturweg der `.git`-Falle war ein anderer (Metadaten in den bestehenden Baum zurück-
+gehängt, Zweitklon gelöscht). Wortlaut und Regel für den nächsten Check: `HANDOFF.md` §7b.5.
+
+---
+
 *Stand: 2026-12-21. Aktueller Rückfall unverändert: `backup/pre-ai-studio-2026-12-18` + Tag
 `snapshot/pre-ai-studio-2026-12-18`, beide auf `main` = `79e5e89`, Baum `833627df…`. Messbasis bei
 Prüfbeginn: derselbe Commit; `main` ist seit dem neunten Check nicht weitergelaufen. Kein neuer
