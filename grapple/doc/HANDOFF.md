@@ -7,6 +7,9 @@ Einstieg. Sie ist kurz gehalten und verweist statt zu wiederholen.
 **Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-21 (zehnter
 Sicherungs-Check, §7b.4; zweite unabhängige Prüfung §7b.5). Der Rückfall `79e5e89` ist eine exakte
 Kopie des Spielcodes; `main` liegt nur um Doku-Commits davor (§7b.4, Nachtrag).
+**Neuester Sicherungspunkt:** `backup/pre-ai-studio-2026-12-21` + Tag
+`snapshot/pre-ai-studio-2026-12-21` auf `9d2a25f`, auf Wunsch des Projekteigners **neben** allen
+alten Punkten angelegt (§7b.6). Der Punkt vom 18.12. bleibt unverändert liegen.
 Auf `main` liegen seit `8476696` nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
 **Ausgeliefert wird:** `wrapSolver: 'legacy'`. Der pivot-Modus ist ein Experiment hinter einem
 Schalter und nicht abgenommen.
@@ -283,9 +286,11 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 Die Sicherungspunkte sind fest und liegen als Branch **und** annotierter Tag auf GitHub.
 `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
-**Aktueller Rückfall ist `backup/pre-ai-studio-2026-12-18` + Tag
+**Rückfall vom 18.12. ist `backup/pre-ai-studio-2026-12-18` + Tag
 `snapshot/pre-ai-studio-2026-12-18`.** Beim zehnten Check am 21.12. gegen den Remote bestätigt:
-derselbe Commit wie `main`, derselbe Baum, kein neuer Punkt (§7b.4).
+derselbe Commit wie das damalige `main`, derselbe Baum, kein neuer Punkt (§7b.4). Seit §7b.6
+liegt **daneben** der neuere Punkt `backup/pre-ai-studio-2026-12-21` + Tag
+`snapshot/pre-ai-studio-2026-12-21`; beide sind für den Spielcode gleichwertig.
 Er wird beim neunten Check angelegt, **nachdem** die
 Doku dieses Checks (§7b.3) auf `main` liegt: er sichert also den Stand, der seine eigene
 Beschreibung enthält. Commit und Baum stehen in der Botschaft des Tags. Alle älteren Punkte
@@ -332,6 +337,7 @@ Der Punkt vom 05.12. bleibt als älterer Rückfall liegen.
 | `backup/appbuilder-entry-2026-12-05` (Branch) + `snapshot/appbuilder-entry-2026-12-05` (Tag) | `848e4fc` | 2026-12-05 | Rückfall vom siebten Check; seit §7b.3 ein **älterer** Punkt, unverändert |
 | `backup/pre-ai-studio-2026-12-17` (**nur Branch, kein Tag**) | `3d2b698` | beim Check am 18.12. vorhanden | exakte Kopie des `main` von vor dem Doku-Commit des neunten Checks; bleibt unverändert, kein Paar mit einem Tag |
 | `backup/pre-ai-studio-2026-12-18` (Branch) + `snapshot/pre-ai-studio-2026-12-18` (Tag) | fest; Commit und Baum im Tag | 2026-12-18 | **aktueller Rückfall**: exakte Kopie des `main` **nach** der Doku dieses Checks; alle älteren Punkte bleiben liegen |
+| `backup/pre-ai-studio-2026-12-21` (Branch) + `snapshot/pre-ai-studio-2026-12-21` (Tag) | `9d2a25f`, Baum `99e5f634…` | 2026-12-21 | **neuester Punkt**: auf Eigner-Wunsch („Version B") neben allen alten angelegt, exakte Kopie des `main` bei Anlage (§7b.6) |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -766,6 +772,51 @@ schon in §7b steht. Zwei Sitzungen am selben Tag erzeugen sonst Dopplungen im D
 
 ---
 
+### 7b.6 Neuer Punkt am 2026-12-21 — auf Wunsch des Projekteigners, neben allen alten
+
+**Anlass.** Der Projekteigner fragt erneut nach der Branch mit der exakten Kopie der `main`, „als
+Backup für jetzt den Zustand, wo die `main` nun mit AI Studio App Builder Version B verbunden
+wird". §7b.4 und §7b.5 hatten die Entscheidung ausdrücklich offengelassen. Diese Frage ist die
+Entscheidung: ein Punkt auf dem Stand von jetzt.
+
+**Angelegt, nicht verschoben:** `backup/pre-ai-studio-2026-12-21` (Branch) +
+`snapshot/pre-ai-studio-2026-12-21` (annotierter Tag, Tag-Objekt `c56c69c`), beide auf
+`9d2a25f4868e1c5774311f1e81bfdd70e11ff730`. Commit, Baum und Messzahlen stehen in der Tag-Botschaft.
+
+| Prüfung | Gemessen am 2026-12-21 |
+|---|---|
+| `refs/heads/main` bei Anlage | `9d2a25f4868e1c5774311f1e81bfdd70e11ff730` |
+| neuer Branch und Tag-Ziel | derselbe Commit |
+| Baum aller drei Refs | `99e5f63445f5232e404c416962d6090eaa7b0b5d` |
+| `git diff --exit-code origin/main origin/backup/pre-ai-studio-2026-12-21` | leer, exit 0 |
+| `git rev-list --left-right --count` | `0 0`; GitHub-Vergleich `status: identical`, 0 Dateien |
+| `grapple/src` / `grapple/tools` | `06b2f03e…` / `64cbf099…` — dieselben wie beim Punkt vom 18.12. |
+| Bestand vorher → nachher | 13 → 14 Sicherungs-Branches, 12 → 13 Tags |
+| Verschiebungen | keine: alle 38 vorher per `ls-remote` gelesenen Refs zeichengleich, Unterschied der Vorher-/Nachher-Liste = genau die drei neuen Zeilen |
+
+Push nur als `* [new branch]` / `* [new tag]`. Kein `branch -f`, kein `tag -f`, kein Force-Push,
+keine Sicherung gelöscht oder verschoben.
+
+**Suiten auf `9d2a25f` neu gemessen** (headless, Arbeitsbaum sauber): `test_sim` 213 bestanden /
+0 fehlgeschlagen / 4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL, `test_edgecross` 31 / 0, `check_panel`
+29 Slider + 6 Schalter, `test_replay` sauber. `python3 tools/build.py` → 350,3 KB = 361.243 Bytes,
+sha256 beginnt `eb5b298080e9b67b`. Live-Seite HTTP 200, 361.243 Bytes, bytegleich mit dem Build,
+kein „Jekyll SEO tag".
+
+**Einordnung, damit niemand doppelt zählt:** das ist **kein** zweiter zehnter Check — §7b.4 und
+§7b.5 bleiben die Prüfungen von heute. Neu ist allein der Punkt. `main` läuft nach dem Doku-Commit
+dieses Abschnitts weiter und liegt damit einen reinen Doku-Commit vor dem neuen Punkt; Spielcode
+baumgleich. Das ist die Fest-Regel (§7b), kein Fehler. Wer den Stand von heute zeichengleich
+zurückwill, nimmt `…-2026-12-21`; für einen reinen Code-Rückfall genügt jeder der beiden Punkte.
+
+**„Version B":** Nutzerwortlaut, keine Repo-Kennung. Im Repo ist keine A/B-Version des App Builders
+vermerkt; über den Builder selbst wird hier nichts behauptet.
+
+**Übergabe bleibt:** die spielbare `grapple/index.html` ist nicht versioniert (41 Dateien im Repo).
+Vor Weitergabe an einen Builder ohne Bauschritt erst `python3 grapple/tools/build.py` (§7b.2).
+
+---
+
 ## 8. Offene Fragen an den Projekteigner
 
 1. **P1 angehen?** Der 2π-Verlust ist der älteste offene Defekt und betrifft das ausgelieferte
@@ -785,8 +836,9 @@ schon in §7b steht. Zwei Sitzungen am selben Tag erzeugen sonst Dopplungen im D
 
 ---
 
-*Letzte Aktualisierung: 2026-12-21, zehnter Sicherungs-Check (§7b.4). Messbasis bei Prüfbeginn:
-`main` = `79e5e89`, unverändert seit dem neunten Check; Spielcode unverändert seit `8476696`.
-Die Suiten-Zahlen in §1 und §7b.4 sind auf diesem Stand neu gemessen. Ältere Messprotokolle
-bleiben als Historie stehen. Aktueller Rückfall: `backup/pre-ai-studio-2026-12-18` +
-`snapshot/pre-ai-studio-2026-12-18`, fest; kein neuer Punkt angelegt.*
+*Letzte Aktualisierung: 2026-12-21, neuer Sicherungspunkt auf Eigner-Wunsch (§7b.6). Messbasis:
+`main` = `9d2a25f` bei Anlage des Punkts; Spielcode unverändert seit `8476696`. Die Suiten-Zahlen
+in §1, §7b.4 und §7b.6 sind auf diesem Stand neu gemessen. Ältere Messprotokolle bleiben als
+Historie stehen. Neuester Punkt: `backup/pre-ai-studio-2026-12-21` +
+`snapshot/pre-ai-studio-2026-12-21`, fest. Rückfall vom 18.12. (`79e5e89`) unverändert daneben;
+kein bestehender Punkt verschoben.*

@@ -1459,11 +1459,38 @@ gehängt, Zweitklon gelöscht). Wortlaut und Regel für den nächsten Check: `HA
 
 ---
 
-*Stand: 2026-12-21. Aktueller Rückfall unverändert: `backup/pre-ai-studio-2026-12-18` + Tag
+## 23c. Nachtrag 2026-12-21 — der neue Punkt auf Eigner-Wunsch, `.git`-Falle erneut
+
+**Was neu ist:** der Projekteigner fragt nach dem Backup für den Stand, an dem `main` mit dem
+App Builder („Version B", Nutzerwortlaut) verbunden wird. Damit ist die in §23/§23b offengelassene
+Entscheidung gefallen. Angelegt: `backup/pre-ai-studio-2026-12-21` + Tag
+`snapshot/pre-ai-studio-2026-12-21`, beide auf `9d2a25f`, Baum `99e5f634…`. `diff` leer,
+`rev-list --left-right --count` = `0 0`, GitHub-Vergleich `identical`. Alle 38 vorher gelesenen
+Refs unverändert; Push nur als neue Refs. Messzahlen und Einordnung: `HANDOFF.md` §7b.6.
+
+**`main` wurde während der Prüfung von anderen Sitzungen beschrieben:** `cb048d1` (18:31 UTC),
+`6c8f338` (18:33), `9d2a25f` (18:35). Der Check von heute stand damit schon in §7b.4/§7b.5;
+ein zweiter Check-Text wurde **nicht** gepusht (Regel aus §7b.5: erst fetchen und nachsehen).
+
+**`.git`-Falle, wieder beobachtet:** `proj/` hatte beim Einstieg keinen `.git`-Ordner, der
+Arbeitsbaum war vollständig. Datei-für-Datei gegen `8476696` geprüft (Blob-Hashes): 41 versionierte
+Dateien identisch, keine Abweichung; zusätzlich liegt nur die gebaute, nicht versionierte
+`grapple/index.html` daneben. Es war also nichts Ungepuschtes verloren. Frischklon nach
+`proj_new/`, der alte Baum bleibt als `proj/` liegen. Die Ursache wird nicht behauptet.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+die acht XFAIL-Zeilen bleiben XFAIL; `wrapSolver` bleibt `legacy`; Mantle/Vault bleibt reine
+Dokumentation. Kein Force-Push, keine Sicherung verschoben oder gelöscht.
+
+---
+
+*Stand: 2026-12-21. Rückfall vom 18.12. unverändert: `backup/pre-ai-studio-2026-12-18` + Tag
 `snapshot/pre-ai-studio-2026-12-18`, beide auf `main` = `79e5e89`, Baum `833627df…`. Messbasis bei
 Prüfbeginn: derselbe Commit; `main` ist seit dem neunten Check nicht weitergelaufen. Kein neuer
 Punkt angelegt, keine Sicherung verschoben, kein Force-Push. Spielcode unverändert seit
 `8476696`. Der Rückfall bleibt fest, auch wenn `main` danach weiterläuft — das ist die Fest-Regel,
 kein Dokumentationsfehler. Details: `HANDOFF.md` §7b/§7b.4 und Abschnitt 23. ⚠
 `backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel
-`5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.*
+`5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.
+Seit Abschnitt 23c liegt zusätzlich der Punkt `backup/pre-ai-studio-2026-12-21` +
+`snapshot/pre-ai-studio-2026-12-21` auf `9d2a25f` (Eigner-Wunsch); alle alten Punkte unverändert.*
