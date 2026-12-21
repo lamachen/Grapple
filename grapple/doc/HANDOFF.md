@@ -727,6 +727,19 @@ einer Scratch-Datei außerhalb des Repos (Rechte 600) und wurde nach dem Push ge
 weitere Kopie desselben Baums (`833627df…`). Er darf nur als **neuer** Name **neben** den alten
 gelegt werden, niemals durch Verschieben eines bestehenden Punkts (§7b, Fest-Regel).
 
+**Nachtrag nach dem Push dieser Doku — gemessen, nicht vermutet:** die Check-Doku liegt als
+`cb048d175604549c97e625ff4dcd578f06e68c08` auf `main`; dieser Nachtrag kommt als weiterer
+Doku-Commit obendrauf. `main` liegt damit **zwei reine Doku-Commits vor** dem Rückfall `79e5e89`.
+`git diff --name-only origin/backup/pre-ai-studio-2026-12-18 origin/main` → genau
+`grapple/doc/HANDOFF.md` und `grapple/doc/VERLAUF-PIVOT.md`; `grapple/src` und `grapple/tools`
+sind baumgleich. Der Rückfall ist damit keine zeichengleiche Kopie des *neuen* `main` mehr,
+sondern des Standes, nach dem gefragt wurde — und weiterhin eine exakte Kopie des gesamten
+Spielcodes. Genau so soll es sein: der Rückfall wandert nicht mit (§7b, Fest-Regel).
+Alle 13 Sicherungs-Branches und alle 24 Tag-Refs wurden vor und nach dem Push verglichen:
+identisch, keine Verschiebung. Wer eine zeichengleiche Kopie auch des neuen `main` will, legt
+einen **neuen** Punkt neben den alten (z. B. `backup/pre-ai-studio-2026-12-21`) — Entscheidung
+des Projekteigners, nicht stillschweigend.
+
 ## 8. Offene Fragen an den Projekteigner
 
 1. **P1 angehen?** Der 2π-Verlust ist der älteste offene Defekt und betrifft das ausgelieferte

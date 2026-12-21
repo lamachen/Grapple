@@ -1429,6 +1429,15 @@ wurde es erneut gebraucht und die Datei danach gelöscht. Es steht nicht in `rem
 nicht im Repo und in keiner Ausgabe. Widerruf bleibt die offene Frage 4 in `HANDOFF.md` §8 —
 solange die Abschrift auf GitHub liegt, kann jeder Mitleser das Token benutzen.
 
+**Nachtrag nach dem Push:** die Check-Doku ist `cb048d175604549c97e625ff4dcd578f06e68c08`,
+dieser Nachtrag ein weiterer Doku-Commit darauf; der Rückfall bleibt `79e5e89`. `main` liegt
+also zwei reine Doku-Commits vor dem Rückfall. Der Unterschied sind genau die zwei Doku-Dateien `HANDOFF.md` und
+`VERLAUF-PIVOT.md`; `src` und `tools` baumgleich. Vor und nach dem Push wurden alle 13
+Sicherungs-Branches und 24 Tag-Refs verglichen: identisch. Der Rückfall ist also exakt für den
+Code und für den Stand, nach dem gefragt wurde — nicht mehr zeichengleich mit dem neuen `main`.
+Das ist die Fest-Regel, kein Fehler (§20b). Ein neuer Punkt daneben wäre möglich, ist aber nicht
+angelegt worden.
+
 **Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
 die acht XFAIL-Zeilen bleiben XFAIL; der Replay-Fingerabdruck wurde nicht neu geschrieben;
 `wrapSolver` bleibt `legacy`. Mantle/Vault bleibt reine Dokumentation (`VORHABEN-mantle.md`).
