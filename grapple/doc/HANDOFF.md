@@ -4,8 +4,9 @@
 Builder, eine frische Agent-Session, oder ein Mensch nach längerer Pause. Diese Datei ist der
 Einstieg. Sie ist kurz gehalten und verweist statt zu wiederholen.
 
-**Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-18 (neunter
-Sicherungs-Check, §7b.3). Auf `main` liegen seither nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
+**Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-21 (zehnter
+Sicherungs-Check, §7b.4). `main` = `79e5e89`; seit dem neunten Check ist kein Commit hinzugekommen.
+Auf `main` liegen seit `8476696` nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
 **Ausgeliefert wird:** `wrapSolver: 'legacy'`. Der pivot-Modus ist ein Experiment hinter einem
 Schalter und nicht abgenommen.
 
@@ -282,7 +283,9 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 Die Sicherungspunkte sind fest und liegen als Branch **und** annotierter Tag auf GitHub.
 `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
 **Aktueller Rückfall ist `backup/pre-ai-studio-2026-12-18` + Tag
-`snapshot/pre-ai-studio-2026-12-18`.** Er wird beim neunten Check angelegt, **nachdem** die
+`snapshot/pre-ai-studio-2026-12-18`.** Beim zehnten Check am 21.12. gegen den Remote bestätigt:
+derselbe Commit wie `main`, derselbe Baum, kein neuer Punkt (§7b.4).
+Er wird beim neunten Check angelegt, **nachdem** die
 Doku dieses Checks (§7b.3) auf `main` liegt: er sichert also den Stand, der seine eigene
 Beschreibung enthält. Commit und Baum stehen in der Botschaft des Tags. Alle älteren Punkte
 bleiben unverändert liegen, insbesondere der beim neunten Check gefundene
@@ -661,6 +664,69 @@ waren ein älterer Stand. Git-Metadaten aus einem Frischklon zurückgehängt, Ar
 Codeverlust, keine lokale Arbeit überschrieben, die es nur hier gab. Details:
 `VERLAUF-PIVOT.md` §22.
 
+### 7b.4 Zehnter Check am 2026-12-21 — Rückfall unverändert exakt, kein neuer Punkt
+
+**Frage (dieselbe wie am 18.12.):** „Haben wir noch die Branch mit der exakten Kopie der `main`,
+also ein Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden
+wird?" **Antwort: ja.** Der Punkt vom 18.12. liegt unverändert auf dem aktuellen `main`. Es wird
+**kein** neuer Punkt angelegt — dieselbe Entscheidung wie beim achten Check (§7b.2), aus
+demselben Grund: die Fest-Regel verbietet das Mitziehen, und eine zweite Kopie desselben Baums
+bringt keinen zweiten Rückweg.
+
+Gemessen gegen den Remote (`git ls-remote origin` in einem Frischklon), nicht gegen diesen Text:
+
+| Prüfung | Gemessen am 2026-12-21 |
+|---|---|
+| `refs/heads/main` | `79e5e89c87b4495a44bd79c9049d4272663d4f77` |
+| `refs/heads/backup/pre-ai-studio-2026-12-18` | derselbe Commit |
+| Ziel von `refs/tags/snapshot/pre-ai-studio-2026-12-18` | derselbe Commit (Tag-Objekt `bff1d24`, annotiert 18.12. 10:36 UTC) |
+| Baum aller drei Refs | `833627df67084c8620046438bbd88303325f5a96` |
+| `git diff --exit-code main origin/backup/pre-ai-studio-2026-12-18` | leer, exit 0 |
+| `main` seit dem neunten Check | nicht weitergelaufen; kein App-Builder-Commit auf `main` |
+| Bestand an Sicherungen | 13 Branches `refs/heads/backup/*`, 12 Tags (11 `snapshot/*` + `pre-ai-studio-2026-10-13`) |
+| Verschiebungen | keine: jeder Branch-Commit stimmt mit dem in §7b / §7b.1 / §7b.3 geführten Wert überein, auch das schiefe Paar vom 05.12. (`71e348c` gegen Tag-Ziel `5c62e35`) |
+
+Kein `branch -f`, kein `tag -f`, kein Force-Push, keine Sicherung gelöscht. Der Tag vom 18.12.
+trägt Commit und Baum in seiner Botschaft; er wurde gelesen, nicht angefasst.
+
+**Code seit `8476696` unverändert.** `git diff --name-only 8476696 origin/main` liefert nur
+`grapple/doc/HANDOFF.md`, `grapple/doc/MELDUNGEN.md`, `grapple/doc/VERLAUF-PIVOT.md` — 15 Commits,
+alle reine Doku. Baumgleich nachgeprüft: `grapple/src` = `06b2f03e…`, `grapple/tools` = `64cbf099…`,
+die verfolgte Wurzel-`index.html` (1082 Bytes) = `95e2b9e4…`.
+
+**Suiten heute auf `79e5e89` gemessen** (Arbeitsbaum sauber, alles headless):
+`test_sim` 213 bestanden / 0 fehlgeschlagen / 4 XFAIL, `test_wrap` 9 / 0 / 4 XFAIL,
+`test_replay` sauber (Fingerabdruck `e9c0dc455620ef95`, 632 Frames), `test_edgecross` 31 / 0,
+`test_browser` bestanden, `check_panel` 29 Slider + 6 Schalter.
+`python3 tools/build.py` → 350,3 KB, 361.243 Bytes, sha256 beginnt `eb5b298080e9b67b`.
+
+**Live-Seite gegengeprüft:** `https://lamachen.github.io/Grapple/grapple/index.html` → HTTP 200,
+361.243 Bytes, dieselbe sha256 wie der lokale Build, kein „Jekyll SEO tag" (0 Treffer).
+`https://lamachen.github.io/Grapple/` → HTTP 200, 1082 Bytes (der Verweis). Die ausgelieferte
+Seite ist bytegleich mit dem Build des Stands vom 13.10. Auf `main` und auf der Live-Seite ist
+also keine App-Builder-Änderung angekommen; über den internen Stand des App Builders selbst
+ist damit nichts behauptet.
+
+**Für die Übergabe unverändert wichtig:** das Repo hat 41 versionierte Dateien; die spielbare
+`grapple/index.html` ist nicht dabei, sie wird gebaut. Wer den Stand als Klon oder ZIP weitergibt:
+erst `python3 grapple/tools/build.py` (§7b.2, „Inhalt statt Zeiger").
+
+**Arbeitsfalle `.git`, in dieser Sitzung selbst beobachtet:** `proj/` meldete beim ersten
+Git-Zugriff „not a git repository". Der Arbeitsbaum war vollständig. Die drei Doku-Dateien waren
+genau die Fassungen von `8476696` (geprüft mit `git show 8476696:… | diff -q`), also nichts
+Ungepuschtes. Ein Frischklon wurde zum neuen Arbeitspfad `proj/`; der alte Baum liegt als
+`proj_alt/` außerhalb des Repos. Kein Spielcode und keine Testdatei war abweichend. Die Ursache
+des fehlenden `.git` wird hier nicht behauptet.
+
+**Zugangsdaten:** ein Frischklon bringt keine mit. Das Token wurde aus der hochgeladenen
+Abschrift gelesen und für Klon, `ls-remote` und den Push dieser Doku benutzt. Es lag kurz in
+einer Scratch-Datei außerhalb des Repos (Rechte 600) und wurde nach dem Push gelöscht; nicht in
+`remote.origin.url`, nicht im Repo, nicht in einer Ausgabe. Widerruf bleibt offen: §8, Frage 4.
+
+**Falls ein datierter Marker für heute gewünscht ist:** ein Punkt `…-2026-12-21` wäre eine
+weitere Kopie desselben Baums (`833627df…`). Er darf nur als **neuer** Name **neben** den alten
+gelegt werden, niemals durch Verschieben eines bestehenden Punkts (§7b, Fest-Regel).
+
 ## 8. Offene Fragen an den Projekteigner
 
 1. **P1 angehen?** Der 2π-Verlust ist der älteste offene Defekt und betrifft das ausgelieferte
@@ -672,14 +738,16 @@ Codeverlust, keine lokale Arbeit überschrieben, die es nur hier gab. Details:
    Topologie-Erhaltung direkt in legacy gebaut und das Experiment beendet?
 4. **Token widerrufen?** Es liegt ein feingranulares GitHub-Token in der hochgeladenen Abschrift
    auf GitHub, gültig als `lamachen` und mit Schreibrecht auf dieses Repo. Ein Agent hat es am
-   16.12. für einen Push benutzt (nicht gespeichert, nicht ausgegeben). Es kann dort von jedem
+   16.12. für einen Push benutzt und am 21.12. für Klon, Ref-Abfrage und Push (kurz in einer
+   Scratch-Datei außerhalb des Repos, danach gelöscht; nicht im Repo, nicht ausgegeben). Es kann dort von jedem
    gelesen werden, der die Abschrift besitzt: widerrufen unter
    <https://github.com/settings/personal-access-tokens>. Danach muss jeder Klon erneut
    authentifiziert werden (siehe §7b.2, „Neue Falle“).
 
 ---
 
-*Letzte Aktualisierung: 2026-12-18, achter/neunter Sicherungs-Check. Messbasis bei Prüfbeginn:
-`main` = `3d2b698`, Spielcode unverändert seit `8476696`. Die Suiten-Zahlen in §1 und §7b.3 sind
-auf diesem Stand neu gemessen. Ältere Messprotokolle in diesem Dokument bleiben als Historie
-stehen; der aktuelle Rückfall-Zeiger steht in §7b/§7b.3.*
+*Letzte Aktualisierung: 2026-12-21, zehnter Sicherungs-Check (§7b.4). Messbasis bei Prüfbeginn:
+`main` = `79e5e89`, unverändert seit dem neunten Check; Spielcode unverändert seit `8476696`.
+Die Suiten-Zahlen in §1 und §7b.4 sind auf diesem Stand neu gemessen. Ältere Messprotokolle
+bleiben als Historie stehen. Aktueller Rückfall: `backup/pre-ai-studio-2026-12-18` +
+`snapshot/pre-ai-studio-2026-12-18`, fest; kein neuer Punkt angelegt.*

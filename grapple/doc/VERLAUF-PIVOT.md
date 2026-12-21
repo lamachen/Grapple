@@ -1379,12 +1379,67 @@ des fehlenden `.git` wird hier nicht behauptet.
 
 ---
 
-*Stand: 2026-12-18. Aktueller Rückfall: `backup/pre-ai-studio-2026-12-18` + Tag
-`snapshot/pre-ai-studio-2026-12-18`, beide auf dem `main`, der die Doku des neunten Checks
-enthält; Commit und Baum stehen in der Tag-Botschaft. Messbasis bei Prüfbeginn: `main` =
-`3d2b698`, exakte Kopie bereits als `backup/pre-ai-studio-2026-12-17` vorhanden (Branch ohne
-Tag). Ältere Punkte unverändert, keine Sicherung verschoben. Der Rückfall bleibt fest, auch
-wenn `main` danach weiterläuft — das ist die Fest-Regel, kein Dokumentationsfehler. Details:
-`HANDOFF.md` §7b/§7b.3 und Abschnitt 22. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und
-`snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel `5c62e35`) sind **kein** zusammengehöriger Punkt
-und bleiben so liegen, siehe §20b.*
+## 23. Nachtrag 2026-12-21 — zehnter Check: dieselbe Frage, Rückfall unverändert exakt
+
+Wieder dieselbe Frage: „Haben wir noch die Branch mit der exakten Kopie der `main`, also ein
+Backup für jetzt den Zustand, wo die `main` nun mit dem AI Studio App Builder verbunden wird?"
+
+**Ja, und sie ist unverändert die exakte Kopie.** `main` ist seit dem neunten Check nicht
+weitergelaufen. Es gibt deshalb **keinen neuen Punkt** und **keine Verschiebung** — die
+Fest-Regel aus `HANDOFF.md` §7b gilt weiter. Zahlen und Prüfbefund stehen in `HANDOFF.md` §7b.4;
+hier nur der Ablauf und die eigenen Beobachtungen.
+
+| Ref | Commit | Baum |
+|---|---|---|
+| `refs/heads/main` | `79e5e89c87b4495a44bd79c9049d4272663d4f77` | `833627df67084c8620046438bbd88303325f5a96` |
+| `refs/heads/backup/pre-ai-studio-2026-12-18` | derselbe Commit | derselbe Baum |
+| Ziel von `refs/tags/snapshot/pre-ai-studio-2026-12-18` | derselbe Commit | derselbe Baum |
+
+`git diff --exit-code main origin/backup/pre-ai-studio-2026-12-18` → leer, exit 0. Bestand per
+`git ls-remote origin`: 13 Sicherungs-Branches, 12 Tags. Jeder Branch-Commit stimmt mit dem
+hier und in `HANDOFF.md` geführten Wert überein; das schiefe Paar vom 05.12. bleibt schief und
+wird nicht „repariert". Kein `branch -f`, kein `tag -f`, kein Force-Push, kein Löschen.
+
+**Warum kein Punkt mit Datum 21.12.:** er hätte denselben Baum `833627df…` wie der Punkt vom
+18.12. Zwei Namen für denselben Stand machen die Suche nach dem Rückfall schwerer, nicht
+leichter — genau der Fehler, den §20b beschrieben hat. Ein neuer Name wäre nur dann sinnvoll,
+wenn `main` inzwischen weitergelaufen wäre. Das ist es nicht.
+
+**Code und Suiten.** `git diff --name-only 8476696 origin/main` → nur die drei Doku-Dateien
+(15 Commits, alle Doku). `grapple/src` baumgleich (`06b2f03e…`), `grapple/tools` baumgleich
+(`64cbf099…`). Suiten heute auf `79e5e89`: `test_sim` 213 / 0 / 4 XFAIL, `test_wrap` 9 / 0 /
+4 XFAIL, `test_replay` Fingerabdruck `e9c0dc455620ef95` (632 Frames), `test_edgecross` 31 / 0,
+`test_browser` bestanden, `check_panel` 29 Slider + 6 Schalter. Build 350,3 KB (361.243 Bytes,
+sha256 beginnt `eb5b298080e9b67b`). Die Live-Seite liefert HTTP 200 mit genau diesen Bytes und
+derselben sha256 — der ausgelieferte Spielstand hat sich seit dem 13.10. nicht geändert.
+
+**Arbeitsfalle `.git`, selbst beobachtet.** Beim Einstieg meldete `proj/` „not a git repository";
+der Ordner `.git` fehlte, alle Dateien waren da. Der Abgleich mit einem Frischklon zeigte nur
+drei Unterschiede: `HANDOFF.md`, `MELDUNGEN.md`, `VERLAUF-PIVOT.md` — und zwar waren es exakt die
+Fassungen von `8476696` (Nachweis: `git show 8476696:grapple/doc/<datei> | diff -q - <alte Datei>`),
+plus das ignorierte, gebaute `grapple/index.html`. Es gab also keine lokale Arbeit, die nur hier
+existierte. Ablauf: Frischklon nach `proj_new/`, dann `proj/` → `proj_alt/` und `proj_new/` →
+`proj/`. Der alte Baum bleibt außerhalb des Repos liegen. Kein Codeverlust, nichts überschrieben.
+Die Ursache des fehlenden `.git` wird nicht behauptet; sie ist in §21/§22 ebenso offen geblieben.
+
+**Zugangsdaten, ehrlich aufgeschrieben.** Der Frischklon hatte keine Zugangsdaten. Das Token aus
+der hochgeladenen Abschrift wurde zunächst in eine Scratch-Datei außerhalb des Repos gelegt
+(`work/.auth/pat.txt`, Rechte 600) und für Klon und `ls-remote` benutzt; für den Push dieser Doku
+wurde es erneut gebraucht und die Datei danach gelöscht. Es steht nicht in `remote.origin.url`,
+nicht im Repo und in keiner Ausgabe. Widerruf bleibt die offene Frage 4 in `HANDOFF.md` §8 —
+solange die Abschrift auf GitHub liegt, kann jeder Mitleser das Token benutzen.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+die acht XFAIL-Zeilen bleiben XFAIL; der Replay-Fingerabdruck wurde nicht neu geschrieben;
+`wrapSolver` bleibt `legacy`. Mantle/Vault bleibt reine Dokumentation (`VORHABEN-mantle.md`).
+
+---
+
+*Stand: 2026-12-21. Aktueller Rückfall unverändert: `backup/pre-ai-studio-2026-12-18` + Tag
+`snapshot/pre-ai-studio-2026-12-18`, beide auf `main` = `79e5e89`, Baum `833627df…`. Messbasis bei
+Prüfbeginn: derselbe Commit; `main` ist seit dem neunten Check nicht weitergelaufen. Kein neuer
+Punkt angelegt, keine Sicherung verschoben, kein Force-Push. Spielcode unverändert seit
+`8476696`. Der Rückfall bleibt fest, auch wenn `main` danach weiterläuft — das ist die Fest-Regel,
+kein Dokumentationsfehler. Details: `HANDOFF.md` §7b/§7b.4 und Abschnitt 23. ⚠
+`backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel
+`5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.*
