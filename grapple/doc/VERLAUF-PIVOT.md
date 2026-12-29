@@ -1484,13 +1484,39 @@ Dokumentation. Kein Force-Push, keine Sicherung verschoben oder gelöscht.
 
 ---
 
-*Stand: 2026-12-21. Rückfall vom 18.12. unverändert: `backup/pre-ai-studio-2026-12-18` + Tag
-`snapshot/pre-ai-studio-2026-12-18`, beide auf `main` = `79e5e89`, Baum `833627df…`. Messbasis bei
-Prüfbeginn: derselbe Commit; `main` ist seit dem neunten Check nicht weitergelaufen. Kein neuer
-Punkt angelegt, keine Sicherung verschoben, kein Force-Push. Spielcode unverändert seit
-`8476696`. Der Rückfall bleibt fest, auch wenn `main` danach weiterläuft — das ist die Fest-Regel,
-kein Dokumentationsfehler. Details: `HANDOFF.md` §7b/§7b.4 und Abschnitt 23. ⚠
-`backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05` (Tag-Ziel
-`5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.
-Seit Abschnitt 23c liegt zusätzlich der Punkt `backup/pre-ai-studio-2026-12-21` +
-`snapshot/pre-ai-studio-2026-12-21` auf `9d2a25f` (Eigner-Wunsch); alle alten Punkte unverändert.*
+## 23d. Nachtrag 2026-12-29 — Sicherungs-Check: exakte Kopie schon vorhanden, `.git`-Falle erneut
+
+Der Projekteigner fragt erneut nach der Backup-Branch als exakter Kopie der `main`, als Snapshot
+für die Verbindung mit dem AI Studio App Builder („Version B"). Gegen den Remote geprüft:
+`main` = `fbaa655`; `backup/pre-ai-studio-2026-12-29` + `snapshot/pre-ai-studio-2026-12-29` zeigen
+auf denselben Commit (Tagger-Zeit 2026-12-29 02:39:53 UTC; Tag-Botschaft: Übergabe an den App
+Builder, „Version B"). Auch die Paare vom 25.–28.12. liegen alle auf `fbaa655` — `main` ist seit
+dem 21.12. nicht weitergelaufen; die 19 Commits seit `8476696` sind reine Doku (`HANDOFF.md`,
+`MELDUNGEN.md`, `VERLAUF-PIVOT.md`), der Spielcode ist baumgleich.
+
+**Kein neuer Punkt, keine Dopplung** (Regel aus `HANDOFF.md` §7b.5): Die fünf Paare waren vor
+dieser Prüfung schon auf dem Remote; wer sie angelegt hat, ist aus dem Repo nicht ersichtlich.
+Suiten auf `fbaa655` neu gemessen (213/0/4 XFAIL, 9/0/4 XFAIL, 31/0, 29 Slider + 6 Schalter,
+Replay sauber, Browser-Smoke bestanden); Build und Live-Seite bytegleich (361.243 Bytes, sha256
+`eb5b298080e9b67b…`). Messzahlen und Bestand: `HANDOFF.md` §7b.7.
+
+**`.git`-Falle, wieder beobachtet:** `proj/` hatte beim Einstieg keinen `.git`-Ordner, der Baum
+war vollständig. Die drei gegen den Frischklon abweichenden Doku-Dateien waren zeichengleich mit
+`8476696` (Blob-Vergleich) — nichts Ungepuschtes verloren. Frischklon gezogen, Identität
+repo-lokal gesetzt, alten Baum erst nach Vergleich ersetzt; die gebaute `grapple/index.html`
+wurde neu gebaut und war bytegleich mit der alten. Ursache wird nicht behauptet.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+`wrapSolver` bleibt `legacy`; Mantle/Vault bleibt reine Dokumentation. Kein Force-Push, keine
+Sicherung verschoben oder gelöscht.
+
+---
+
+*Stand: 2026-12-29. Neuester Sicherungspunkt: `backup/pre-ai-studio-2026-12-29` + Tag
+`snapshot/pre-ai-studio-2026-12-29`, beide auf `fbaa655`, Baum `068567a1…` — exakte Kopie des
+`main` bei Prüfbeginn. Mit dem Doku-Commit dieses Checks läuft `main` einen reinen Doku-Commit
+voraus; Spielcode baumgleich (Fest-Regel, kein Dokumentationsfehler). Alle älteren Punkte
+unverändert, keiner verschoben oder gelöscht, kein Force-Push. Spielcode unverändert seit
+`8476696`. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05`
+(Tag-Ziel `5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.
+Details: `HANDOFF.md` §7b/§7b.7.*
