@@ -1512,11 +1512,36 @@ Sicherung verschoben oder gelöscht.
 
 ---
 
-*Stand: 2026-12-29. Neuester Sicherungspunkt: `backup/pre-ai-studio-2026-12-29` + Tag
-`snapshot/pre-ai-studio-2026-12-29`, beide auf `fbaa655`, Baum `068567a1…` — exakte Kopie des
-`main` bei Prüfbeginn. Mit dem Doku-Commit dieses Checks läuft `main` einen reinen Doku-Commit
-voraus; Spielcode baumgleich (Fest-Regel, kein Dokumentationsfehler). Alle älteren Punkte
-unverändert, keiner verschoben oder gelöscht, kein Force-Push. Spielcode unverändert seit
-`8476696`. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05`
+## 23e. Nachtrag 2026-12-29 (zweiter Check) — Punkt `…-2026-12-29b` auf dem dokumentierten `main`
+
+Der Projekteigner fragt erneut nach der Backup-Branch als exakter Kopie der `main`, für den Stand,
+an dem `main` mit dem AI Studio App Builder („Version B", Nutzerwortlaut) verbunden wird. Befund:
+der Punkt vom Vormittag (§23d, `fbaa655`) ist codegleich, `main` lag aber einen Doku-Commit voraus
+(`80870e3`, die Doku dieses Checks) — eine zeichengleiche Kopie des `main`-Kopfes gab es nicht.
+
+**Angelegt, nicht verschoben:** `backup/pre-ai-studio-2026-12-29b` + Tag
+`snapshot/pre-ai-studio-2026-12-29b`, beide auf dem Doku-Commit dieses Abschnitts. Reihenfolge wie
+beim siebten Check: erst Doku auf `main`, dann der Punkt darauf — so enthält er seine eigene
+Beschreibung und ist zeichengleich mit `main` (`0 0`). Hash, Baum, Ref-Diff und GitHub-Vergleich
+stehen in der Tag-Botschaft; sie hier nachzutragen würde `main` wieder vom Punkt weimbewegen.
+Messzahlen vor der Anlage, Regeln und Bestand: `HANDOFF.md` §7b.8.
+
+**`.git`-Falle, wieder beobachtet:** `proj/` ohne `.git`, Baum vollständig; die drei abweichenden
+Doku-Dateien zeichengleich mit `8476696` (Blob-Vergleich), dazu die gebaute `grapple/index.html`.
+Nichts Ungepuschtes verloren. Frischklon gezogen, Identität repo-lokal gesetzt, alten Baum erst
+nach Vergleich ersetzt, Build bytegleich (`eb5b298080e9b67b…`). Ursache wird nicht behauptet.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+`wrapSolver` bleibt `legacy`; Mantle/Vault bleibt reine Dokumentation. Kein Force-Push, keine
+Sicherung verschoben oder gelöscht; alle älteren Punkte liegen unverändert.
+
+---
+
+*Stand: 2026-12-29 (zweiter Check). Neuester Sicherungspunkt und Rückfall der Übergabe:
+`backup/pre-ai-studio-2026-12-29b` + Tag `snapshot/pre-ai-studio-2026-12-29b`, beide auf dem
+Doku-Commit ihrer eigenen Beschreibung (§23e) — zeichengleich mit `main` bei der Anlage; Commit
+und Baum in der Tag-Botschaft. Der Punkt vom Vormittag (`…-2026-12-29`, `fbaa655`, Baum
+`068567a1…`) und alle älteren Punkte liegen unverändert, keiner verschoben oder gelöscht, kein
+Force-Push. Spielcode unverändert seit `8476696`. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05`
 (Tag-Ziel `5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.
-Details: `HANDOFF.md` §7b/§7b.7.*
+Details: `HANDOFF.md` §7b/§7b.8.*
