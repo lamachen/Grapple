@@ -4,13 +4,15 @@
 Builder, eine frische Agent-Session, oder ein Mensch nach längerer Pause. Diese Datei ist der
 Einstieg. Sie ist kurz gehalten und verweist statt zu wiederholen.
 
-**Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-29
-(zweiter Check §7b.8; davor Check §7b.7, zehnter Check §7b.4, zweite Prüfung §7b.5, Punkt §7b.6).
-**Neuester Sicherungspunkt und Rückfall für die Übergabe:** `backup/pre-ai-studio-2026-12-29b`
-+ Tag `snapshot/pre-ai-studio-2026-12-29b` — auf dem Doku-Commit seiner eigenen Beschreibung
-angelegt und damit **zeichengleich mit `main` bei der Übergabe** (`0 0`, kein Doku-Commit voraus).
-Commit, Baum und die Messzahlen der Anlage stehen in der Tag-Botschaft (§7b.8). Der Punkt vom
-Vormittag (`backup/pre-ai-studio-2026-12-29`, `fbaa655`, §7b.7), die zeichengleichen Paare vom
+**Stand:** Spielcode seit `8476696` unverändert, erneut geprüft am 2026-12-31
+(Check §7b.9; davor §7b.8, §7b.7, zehnter Check §7b.4, zweite Prüfung §7b.5, Punkt §7b.6).
+**Neuester Sicherungspunkt und Rückfall für die Übergabe:** `backup/pre-ai-studio-2026-12-31`
++ Tag `snapshot/pre-ai-studio-2026-12-31` — beide auf `9ac75ef`, dem `main`-Kopf bei Prüfbeginn,
+**zeichengleich mit `main` und mit `…-2026-12-29b`** (`git diff` leer, `rev-list` `0 0`).
+Commit, Baum und die Messzahlen der Anlage stehen in der Tag-Botschaft (§7b.9).
+Dieser Doku-Nachtrag (§7b.9) liegt als einziger Commit auf `main` vor dem Punkt: **reine Doku,
+kein Code** — für einen Code-Rückfall sind `…-2026-12-31` und `…-2026-12-29b` gleichwertig.
+Der Punkt vom 29.12. (`…-2026-12-29`, `fbaa655`, §7b.7), die zeichengleichen Paare vom
 25.–28.12. und alle älteren Punkte bleiben unverändert liegen; für einen reinen Code-Rückfall
 genügt jeder Punkt ab dem 18.12.
 Auf `main` liegen seit `8476696` nur Doku-Nachträge. Arbeitsbaum sauber, alles gepusht.
@@ -289,9 +291,11 @@ Das Spiel liegt als gebautes Artefakt **nicht** im Repo (`.github/workflows/page
 
 Die Sicherungspunkte sind fest und liegen als Branch **und** annotierter Tag auf GitHub.
 `main` darf vom App Builder verändert werden; diese Punkte sind der Rückweg.
-**Rückfall für die Übergabe ist `backup/pre-ai-studio-2026-12-29b` + Tag
-`snapshot/pre-ai-studio-2026-12-29b`** (§7b.8): er enthält die Doku seiner eigenen Anlage und ist
-deshalb zeichengleich mit `main`, solange der App Builder nicht schreibt. **Daneben und
+**Rückfall für die Übergabe ist `backup/pre-ai-studio-2026-12-31` + Tag
+`snapshot/pre-ai-studio-2026-12-31`** (§7b.9): beide auf `9ac75ef` = `main`-Kopf bei Prüfbeginn,
+zeichengleich mit `main` und mit `…-2026-12-29b`. Der Doku-Nachtrag dieses Checks liegt eine
+Zeile Text vor dem Punkt, kein Code. Der Punkt `…-2026-12-29b` (§7b.8) enthält die Doku seiner
+eigenen Anlage und ist deshalb die zeichengleiche Kopie des `main` **mit** dieser Doku. **Daneben und
 unverändert** bleiben: der Punkt vom Vormittag `backup/pre-ai-studio-2026-12-29` (`fbaa655`,
 §7b.7), der Punkt „Version B" vom 21.12. (`…-2026-12-21`, §7b.6), der Rückfall vom 18.12.
 (`…-2026-12-18`, §7b.4) und alle älteren Punkte. Für den Spielcode sind sie gleichwertig.
@@ -343,7 +347,8 @@ Der Punkt vom 05.12. bleibt als älterer Rückfall liegen.
 | `backup/pre-ai-studio-2026-12-18` (Branch) + `snapshot/pre-ai-studio-2026-12-18` (Tag) | fest; Commit und Baum im Tag | 2026-12-18 | **aktueller Rückfall**: exakte Kopie des `main` **nach** der Doku dieses Checks; alle älteren Punkte bleiben liegen |
 | `backup/pre-ai-studio-2026-12-21` (Branch) + `snapshot/pre-ai-studio-2026-12-21` (Tag) | `9d2a25f`, Baum `99e5f634…` | 2026-12-21 | Punkt vom 21.12. auf Eigner-Wunsch („Version B") neben allen alten angelegt, exakte Kopie des `main` bei Anlage (§7b.6); bleibt unverändert liegen |
 | `backup/pre-ai-studio-2026-12-25` … `-12-29` (fünf Branches, je + Tag `snapshot/…`) | `fbaa655`, Baum `068567a1…` | 2026-12-25 bis 2026-12-29 | exakte Kopien des `main` (seit 21.12. unbewegt); am 29.12. gegen den Remote bestätigt (§7b.7); **neuester Punkt: `-12-29`**; fest, nicht verschieben |
-| `backup/pre-ai-studio-2026-12-29b` (Branch) + `snapshot/pre-ai-studio-2026-12-29b` (Tag) | Commit und Baum in der Tag-Botschaft | 2026-12-29 (zweiter Check) | **Rückfall für die Übergabe**: auf dem Doku-Commit seiner eigenen Beschreibung angelegt, zeichengleich mit `main` bei der Anlage (§7b.8); fest, nicht verschieben |
+| `backup/pre-ai-studio-2026-12-29b` (Branch) + `snapshot/pre-ai-studio-2026-12-29b` (Tag) | `9ac75ef`, Baum `4a1569fc…` | 2026-12-29 (zweiter Check) | auf dem Doku-Commit seiner eigenen Beschreibung angelegt, zeichengleich mit `main` bei der Anlage (§7b.8); fest, nicht verschieben |
+| `backup/pre-ai-studio-2026-12-31` (Branch) + `snapshot/pre-ai-studio-2026-12-31` (Tag) | `9ac75ef`, Baum `4a1569fc…` | 2026-12-31 | **Rückfall für die Übergabe**: bei Prüfbeginn schon vorhanden und exakt gleich `main` und `…-2026-12-29b` (§7b.9); Messzahlen in der Tag-Botschaft; fest, nicht verschieben |
 
 ⚠ **Branch und Tag dürfen nicht denselben Namen tragen.** Beim ersten Anlegen passierte genau das:
 `git tag -f -a backup/pre-ai-studio-2026-12-01` verschob stillschweigend den *Branch* auf das alte Tag-Ziel,
@@ -385,10 +390,14 @@ git rev-parse origin/backup/appbuilder-entry-2026-12-05        # älterer Rückf
 git rev-parse 'snapshot/appbuilder-entry-2026-12-05^{commit}'   # derselbe Fixpunkt
 git rev-parse origin/backup/pre-ai-studio-2026-12-18           # aktueller Rückfall; Hash und Baum im Tag
 git rev-parse 'snapshot/pre-ai-studio-2026-12-18^{commit}'      # derselbe Fixpunkt
-git rev-parse origin/backup/pre-ai-studio-2026-12-29b          # Rückfall der Übergabe; Hash und Baum im Tag
+git rev-parse origin/backup/pre-ai-studio-2026-12-29b          # muss 9ac75ef… liefern
 git rev-parse 'snapshot/pre-ai-studio-2026-12-29b^{commit}'     # derselbe Fixpunkt
+git rev-parse origin/backup/pre-ai-studio-2026-12-31           # Rückfall der Übergabe; muss 9ac75ef… liefern
+git rev-parse 'snapshot/pre-ai-studio-2026-12-31^{commit}'      # derselbe Fixpunkt
 # leer nur, solange main nicht weitergelaufen ist (App-Builder-Commit, Doku-Nachtrag):
-git diff --exit-code origin/main origin/backup/pre-ai-studio-2026-12-29b
+git diff --exit-code origin/main origin/backup/pre-ai-studio-2026-12-31
+# Code gleich, auch wenn main Doku-Commits vorausliegt (sollte immer leer sein):
+git diff --exit-code origin/main origin/backup/pre-ai-studio-2026-12-31 -- grapple/src grapple/tools .github
 ```
 
 Der Abstand vom ersten zum zweiten Punkt war bei der Anlage ein einziger, reiner Text-Commit
@@ -915,6 +924,59 @@ Dokumentation. „Version B" bleibt Nutzerwortlaut, keine Repo-Kennung (§7b.6).
 
 ---
 
+### 7b.9 Check am 2026-12-31 — exakte Kopie schon vorhanden (`…-2026-12-31`), kein neuer Punkt
+
+**Anlass.** Wieder dieselbe Frage des Projekteigners: gibt es noch die Branch mit der exakten Kopie
+der `main`, als Backup für den Zustand, an dem `main` mit dem AI Studio App Builder verbunden wird
+(„Version B" ist Nutzerwortlaut, keine Repo-Kennung, §7b.6).
+
+**Befund bei Prüfbeginn:** `refs/heads/main` = `9ac75ef0dfe1dfd15a7f0aa468a4018538917131`,
+Baum `4a1569fcfec69c86d864c61697c7d2a6d16cd14c`. Es liegen **drei** Refs auf genau diesem Commit:
+`main`, `backup/pre-ai-studio-2026-12-29b` (+ Tag) und `backup/pre-ai-studio-2026-12-31` (+ Tag
+`snapshot/pre-ai-studio-2026-12-31`). `git diff --stat` zwischen `main` und `…-2026-12-31` ist leer,
+`git rev-list --left-right --count` ergibt `0 0`. Die exakte Kopie war also schon da —
+**kein neuer Punkt, keine Dopplung** (Regel aus §7b.5).
+
+**Was diesem Check fehlte:** der Punkt vom 31.12. war auf GitHub angelegt (Branch + annotierter Tag
+mit den Messzahlen in der Botschaft), in `HANDOFF.md` und `VERLAUF-PIVOT.md` aber **nicht erwähnt** —
+die Doku nannte noch `…-2026-12-29b` als Rückfall. Beides zeigt auf denselben Commit, der Rückfall
+war also nie falsch, nur unvollständig benannt. Dieser Abschnitt holt den Punkt in die Doku.
+
+**Folge für die Zeiger:** `main` liegt nach diesem Commit einen reinen Doku-Commit vor dem Punkt
+(`git diff --stat`: nur `grapple/doc/HANDOFF.md` und `grapple/doc/VERLAUF-PIVOT.md`). Der Spielcode
+ist baumgleich (`git diff --exit-code … -- grapple/src grapple/tools .github` bleibt leer). Wer die
+Übergabe **zeichengleich mit dieser Doku** sichern will, nimmt `…-2026-12-29b`; wer den Stand vom
+31.12. will, nimmt `…-2026-12-31`. Ein weiterer Punkt auf diesem Doku-Commit wurde bewusst nicht
+angelegt: er wäre eine vierte Kopie desselben Baums.
+
+| Prüfung | Gemessen am 2026-12-31 (frischer Klon, headless) |
+|---|---|
+| `main` bei Prüfbeginn | `9ac75ef`, Baum `4a1569fc…` |
+| exakte Kopien auf diesem Commit | `backup/pre-ai-studio-2026-12-29b`, `backup/pre-ai-studio-2026-12-31`, je + Tag `snapshot/…`; Diff leer, `0 0` |
+| Spielcode seit `8476696` | `git diff --stat 8476696 HEAD -- grapple/src grapple/tools .github` leer; alle Commits seit `8476696` ändern nur Doku |
+| `test_sim` | 213 bestanden / 0 fehlgeschlagen / 4 XFAIL |
+| `test_wrap` | 9 bestanden / 0 fehlgeschlagen / 4 XFAIL |
+| `test_edgecross` | 31 bestanden / 0 fehlgeschlagen |
+| `test_replay` | sauber, Fingerabdruck `e9c0dc455620ef95` |
+| `test_browser` | bestanden |
+| `check_panel` | 29 Slider + 6 Schalter |
+| Build | 361.243 Bytes (350,3 KB), sha256 `eb5b298080e9b67b…`, bytegleich mit dem Alt-Artefakt |
+| Live-Seite | HTTP 200, 361.243 Bytes, dieselbe sha256, kein Jekyll-Marker; Wurzel-Redirect 1.082 Bytes |
+| Bestand | 21 Sicherungs-Branches, 20 Tags; keiner verschoben, keiner gelöscht, kein Force-Push |
+
+**`.git`-Falle, wieder beobachtet:** `proj/` hatte beim Einstieg keinen `.git`-Ordner, der Baum war
+vollständig. `diff -rq` gegen den Frischklon: nur die drei Doku-Dateien wichen ab, und zwar
+zeichengleich mit `8476696` (Blob-Hashes `baae2add…`, `075b5874…`, `472cec58…`); dazu die gebaute,
+nicht versionierte `grapple/index.html`. Nichts Ungepuschtes verloren. Frischklon gezogen, alten
+Baum erst nach dem Vergleich ersetzt, `index.html` neu gebaut und bytegleich bestätigt. Ursache
+wird nicht behauptet.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+die acht XFAIL-Zeilen bleiben XFAIL; `wrapSolver` bleibt `legacy`; Mantle/Vault bleibt reine
+Dokumentation. Keine Sicherung angelegt, verschoben oder gelöscht.
+
+---
+
 ## 8. Offene Fragen an den Projekteigner
 
 1. **P1 angehen?** Der 2π-Verlust ist der älteste offene Defekt und betrifft das ausgelieferte
@@ -934,8 +996,9 @@ Dokumentation. „Version B" bleibt Nutzerwortlaut, keine Repo-Kennung (§7b.6).
 
 ---
 
-*Letzte Aktualisierung: 2026-12-29, zweiter Check (§7b.8). Messbasis: `main` = `80870e3` bei
-Prüfbeginn; Spielcode unverändert seit `8476696`. Die Suiten-Zahlen in §7b.8 sind auf diesem Stand
-neu gemessen. Ältere Messprotokolle bleiben als Historie stehen. Neuester Punkt und Rückfall der
-Übergabe: `backup/pre-ai-studio-2026-12-29b` + `snapshot/pre-ai-studio-2026-12-29b`, fest, auf dem
-Doku-Commit seiner eigenen Beschreibung; kein bestehender Punkt verschoben oder gelöscht.*
+*Letzte Aktualisierung: 2026-12-31, Check (§7b.9). Messbasis: `main` = `9ac75ef` bei Prüfbeginn;
+Spielcode unverändert seit `8476696`. Die Suiten-Zahlen in §7b.9 sind auf diesem Stand neu gemessen.
+Ältere Messprotokolle bleiben als Historie stehen. Neuester Punkt und Rückfall der Übergabe:
+`backup/pre-ai-studio-2026-12-31` + `snapshot/pre-ai-studio-2026-12-31`, fest, auf `9ac75ef` —
+zeichengleich mit `main` bei Prüfbeginn und mit `…-2026-12-29b`; kein bestehender Punkt verschoben
+oder gelöscht, kein neuer Punkt angelegt.*

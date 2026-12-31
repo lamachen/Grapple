@@ -1537,6 +1537,37 @@ Sicherung verschoben oder gelöscht; alle älteren Punkte liegen unverändert.
 
 ---
 
+## 23f. Nachtrag 2026-12-31 — exakte Kopie schon vorhanden, Doku nachgezogen
+
+Dieselbe Eignerfrage zum wiederholten Mal: die Branch mit der exakten Kopie der `main` als Backup
+für den Stand, an dem `main` mit dem AI Studio App Builder verbunden wird („Version B",
+Nutzerwortlaut). Befund im Frischklon: `main` = `9ac75ef`, Baum `4a1569fc…`; auf genau diesem
+Commit liegen schon `backup/pre-ai-studio-2026-12-29b` **und** `backup/pre-ai-studio-2026-12-31`,
+jeweils mit Tag `snapshot/…`. Diff leer, `rev-list --left-right --count` = `0 0`.
+**Kein neuer Punkt, keine Dopplung** (§23b).
+
+**Nachgezogen:** der Punkt vom 31.12. stand nur als Branch + Tag auf GitHub, nicht in der Doku.
+`HANDOFF.md` §7b.9 nennt ihn jetzt, samt Messzahlen und Prüfbefehlen; der Rückfall-Zeiger im Kopf
+und in §7b zeigt auf ihn. `…-2026-12-29b` bleibt gleichwertig (derselbe Commit) und enthält
+zusätzlich die Doku seiner eigenen Anlage; dieser Nachtrag liegt als reiner Doku-Commit vor
+beiden Punkten, der Code ist baumgleich.
+
+**Neu gemessen auf `9ac75ef`:** `test_sim` 213/0/4 XFAIL, `test_wrap` 9/0/4 XFAIL,
+`test_edgecross` 31/0, `check_panel` 29 Slider + 6 Schalter, `test_replay` sauber
+(`e9c0dc455620ef95`), `test_browser` bestanden. Build 361.243 Bytes, sha256 `eb5b298080e9b67b…`;
+Live-Seite HTTP 200 mit derselben sha256 und ohne Jekyll-Marker, Wurzel-Redirect 1.082 Bytes.
+
+**`.git`-Falle, wieder beobachtet:** `proj/` ohne `.git`, Baum vollständig; die drei abweichenden
+Doku-Dateien zeichengleich mit `8476696` (Blob-Vergleich), dazu die gebaute `grapple/index.html`.
+Nichts Ungepuschtes verloren. Frischklon gezogen, alten Baum erst nach Vergleich ersetzt, Build
+bytegleich. Ursache wird nicht behauptet.
+
+**Nicht getan, bewusst:** kein Spielcode, kein Schalter, kein Level, keine Testdatei angefasst;
+`wrapSolver` bleibt `legacy`; Mantle/Vault bleibt reine Dokumentation. Keine Sicherung angelegt,
+verschoben oder gelöscht, kein Force-Push.
+
+---
+
 *Stand: 2026-12-29 (zweiter Check). Neuester Sicherungspunkt und Rückfall der Übergabe:
 `backup/pre-ai-studio-2026-12-29b` + Tag `snapshot/pre-ai-studio-2026-12-29b`, beide auf dem
 Doku-Commit ihrer eigenen Beschreibung (§23e) — zeichengleich mit `main` bei der Anlage; Commit
@@ -1545,3 +1576,9 @@ und Baum in der Tag-Botschaft. Der Punkt vom Vormittag (`…-2026-12-29`, `fbaa6
 Force-Push. Spielcode unverändert seit `8476696`. ⚠ `backup/pre-ai-studio-2026-12-05` (`71e348c`) und `snapshot/pre-ai-studio-2026-12-05`
 (Tag-Ziel `5c62e35`) sind **kein** zusammengehöriger Punkt und bleiben so liegen, siehe §20b.
 Details: `HANDOFF.md` §7b/§7b.8.*
+
+*Nachtrag 2026-12-31 (§23f): exakte Kopie des `main` (`9ac75ef`) war schon vorhanden —
+`backup/pre-ai-studio-2026-12-31` + Tag `snapshot/pre-ai-studio-2026-12-31`, gleichwertig mit
+`…-2026-12-29b`. Kein neuer Punkt angelegt, keiner verschoben oder gelöscht; nur die Doku nennt
+den Punkt jetzt (`HANDOFF.md` §7b.9). Suiten und Build auf `9ac75ef` neu gemessen, alles grün
+bis auf die acht dokumentierten XFAIL-Zeilen. Spielcode unverändert seit `8476696`.*
